@@ -13,17 +13,17 @@ Instagram account **kdl19l**: halal love and longing (classical Arabic love/long
 - No SFX.
 - Transcribe with faster-whisper (`small`, word timestamps; pass a numpy array, not a path). Fix the words against the real text found by web search; poems: find the poet and show his name. Never change, drop or reorder the Arabic text. Never reproduce a modern copyrighted poem's full text on screen if the poet is modern; classical poetry (pre-1929) is fine.
 
-## Design: the house style «سَكينة» (one style only)
-Start from `studio/reference_shawq.html` (renderer: `python3 studio/tools/render.py <dir> preview t1 t2 ...` and `... video out.mp4 30`, the dir must hold `index.html` and `fonts/`).
-- **One palette for every scene of every reel — «وردي الغروب» (dusty rose dusk), chosen 3 Dec 2026; see `studio/reference_rose_sample.html`:** day/dusk sky `#D99AA0` → `#F7E4DA`, walls `#F2E0D6`/`#E2C6BA`, ground `#A86F7A`, wood `#7A5232`, gold lanterns/edges `#B08A4E` and `#E2C27A`, soft warm glow. Night or sad moments stay in the same family: plum sky `#3A2236` → `#7A4A5E`, walls `#E9D2C8`, ground `#5E3A4A`. Never blue, green or yellow-gold worlds. Scenes change by setting (room, garden, desert, house, hill, courtyard…), never by switching colour world. The dark text panel at the bottom stays.
-- **One scene per hemistich/sentence, and every key word gets its own visual event on its spoken word** (object appears, opens, lights, fades, moves). Nothing random; no frozen frame over ~0.8 s.
-- **No hearts, no ECG/pulse lines, no cross-like shapes** (no "+" from window bars, belts, lattices; only vertical slats). No music notes.
-- **Man:** faceless, long loose white thawb above the ankles, red-and-white shemagh (plain colour blocks, no grid pattern), long thick full beard, **no moustache**, broad shoulders, dignified; optional dark-brown bisht with thin gold edge for solemn scenes.
-- **Woman:** full hijab covering head and face, wide shapeless jilbab, calm dark colours; never touching the man; respectful distance; no romantic touching.
-- Vary framing, positions, poses and camera (push-in, pull-back, pan) — never the same pose twice in a row.
-- **Opening:** frame 0 must be the strongest image of the reel (flash-forward ~1.45 s), then an arch-wipe into the story. **No hook text on the video at all** (owner, 3 Dec 2026: «بلاها، ما تحطه بالفيديوهات القادمة») — the hook goes only in the caption's first line.
-- Bottom text panel: Amiri 700, ivory, key words gold, bayt as two lines; poet's name small in Reem Kufi; `@kdl19l` at the bottom; a small gold title pill at the top (one word for the theme).
-- Check a preview sheet before the final render: frame 0 striking, every scene in the same rose palette, no overlap, figures correct, no forbidden shapes.
+## Design: the house style (owner's choice, 3 Dec 2026 — modelled on the reels he sent from @3nvus)
+Reference implementation: `studio/reference_style_sticker.html` (background `bg()`, `sticker()` outline helper, `txt()`), the man in `studio/man3.js` (picture: `studio/man_reference.jpg`). Renderer: `python3 studio/tools/render.py <dir> preview t1 t2 ...` and `... video out.mp4 30` (the dir must hold `index.html` and `fonts/`).
+- **One background colour for the whole reel, every reel:** the same vertical wine-rose gradient `#3E1830` → `#8E3F5A` → `#5A2440` with a soft light in the middle. No rooms, houses, skies or landscapes; no scene sets at all.
+- **Big illustrated characters with a dark sticker outline** (`sticker()`), close framing, sometimes partly off-frame, entering/leaving with slides, scale-ins and small gestures; vary position, size and pose every beat.
+- **The man (exactly as `man3.js`):** young, dark curly hair, no headwear, faceless (plain skin face), **short neatly trimmed full beard with moustache** (owner, 3 Dec 2026 20:28 — replaces the earlier long-beard/no-moustache rule), white thawb with stand collar, buttoned placket, chest pocket and cuffs, above the ankles, brown leather shoes.
+- **The woman:** full hijab covering head and face (niqab), wide shapeless black/charcoal jilbab, sticker outline; never touching the man; respectful distance.
+- **Every key word gets its own visual on its spoken word:** a symbolic object popping in (crescent, lantern, door of light, letter, rose, hourglass, road, rain…), a thought bubble showing a memory, a gesture of the character. Nothing random; no frozen frame over ~0.8 s. Never the same image or move twice in a reel.
+- **Text:** the spoken words appear word by word next to or above the character in big Amiri 700 (ivory, key words in warm peach-gold `#F7C9A8`/`#E2C27A`), never over a face and never overlapping drawings; poet's name small near the end; `@kdl19l` small at the bottom. No dark text panel, no title pill, **no hook text on the video** (the hook goes in the caption only).
+- **No hearts, no ECG/pulse lines, no cross-like shapes** (check placket/pocket/lantern details at phone size), no music notes.
+- **Opening:** frame 0 must already show a character and an object in motion (never empty); then the story.
+- Check a preview sheet before the final render: same background everywhere, characters correct, text readable at phone size, no overlap, no forbidden shapes.
 
 ## Publish
 - Copy the final MP4 to the repo root as `<slug>.mp4`, commit, push (`git -c push.negotiate=true push`). Public URL: `https://raw.githubusercontent.com/kh0991062015-glitch/kdl19l-media/main/<slug>.mp4`.
