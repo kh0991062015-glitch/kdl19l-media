@@ -22,3 +22,7 @@ Take clips in this order; SKIP the ones marked skip (move them to `done/` with `
 | clip17 | «أعيرتني بالنقص» | use |
 
 All clips have a background bed under the voice: always use the demucs vocals stem only.
+
+
+## Done 3 Dec 2026
+clips 01, 02, 03, 05 (lines 1–4 only; lines 5+ unclear in audio), 07, 08, 09, 16, 17 → scheduled Dec 5–13 (see LOG.md). Next in line: 06 (madih, never draw the Prophet ﷺ), 10, 11, 13, 14, 12 (no on-screen text), then 18–56 (transcribe and judge first; skip haram/violent; skip duplicates).

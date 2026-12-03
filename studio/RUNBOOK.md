@@ -35,3 +35,10 @@ Transparent PNG cutouts in `studio/characters/` (originals in `characters/raw/`,
 - Caption: line 1 = the hook; then the key verse in «…» and the poet; one short question or "منشن…" line; 4–6 Arabic hashtags.
 - Log the reel in `studio/LOG.md` (date, slug, source, poet, hook, Buffer post id).
 - Tell the owner in 2–3 lines: what was made, when it posts; after it posts, send the Instagram link.
+
+## Reel engine (3 Dec 2026) — use this for every new reel
+- Engine page: `studio/engine/index.html` (reads `config.json`). Builder: `studio/tools/build.py <slug> <clipname> <cut_seconds> <config.json> [--preview t1,t2,...]` (copy engine to /home/claude/engine, fonts to /home/claude/kdl/fonts, characters from the repo; it runs demucs vocals → trim/fade/loudnorm → render → mux). Example configs: `studio/configs/clipNN.json`.
+- Config: `bayts` = [{s, a:"word@time word@time* …", b:"…"}] (`*` = key word, peach); `scenes` = [{t, chars:[{n,x,h,y?,t0?,t1?,flip?,grey?,a?}], fx:[{type,t,…}]}].
+- FX types: moon(crescent), stars, bolt, petals, thread(cut), light, road, rain, tears, wind, flame, letter, door, hourglass(flip), passers(who), chest, birds, ripple, sun, book, chain(cut; keep at feet y≈1775 — never across the body), word, dim. Man alone x=540 h≈1150 (sit_sad h 900); with a prop on the right x=330.
+- Always check a preview sheet before the final render (text never covered, birds fade before the text area, no cross shapes).
+- Queue: Dec 4–13 are full (10/10 on Buffer free plan). Each day after a reel posts, one slot frees: make the next reel for the first free day (Dec 14, 15, …).
