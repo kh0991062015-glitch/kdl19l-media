@@ -4,7 +4,7 @@
 |---|---|---|---|---|---|
 | 2026-12-03 | shawq | owner clip (TikTok v3_x__a7) | الشريف الرضي | شخصٌ واحد… قلبك ما له طبيبٌ غيره | 6b11963daab5fe0e6217bc4f |
 | 2026-12-04 | badr | owner clip04 | (attribution disputed: not shown) | تسأل القمر عنهم كل ليلة… | 6b11d59d323104cbe7b44e7d |
-| 2026-12-05 | ishtiyaq | owner clip01 | (not shown) | من يوم غابوا… حتى الشمس ما عادت تطلع | 6b11dd36b1cc518ea181a8b5 |
+| 2026-12-05 | ishtiyaq9 (v9; old post 6b11dd36… was sent early) | owner clip01 | (not shown) | من يوم غابوا… حتى الشمس ما عادت تطلع | 6b1201865d26d3b54ce6f838 |
 | 2026-12-06 | athneb | owner clip02 | (not shown) | دنياي غرّتني… وعفوك غرّني | 6b11dd3930f847d3b8af55c9 |
 | 2026-12-07 | araq | owner clip07 | المتنبي | كنت ألوم العشّاق… حتى ذقته | 6b11dd3d6a9b756844699a6a |
 | 2026-12-08 | faraj | owner clip08 | (not shown) | إذا ضاقت عليك… فالفرج أقرب مما تظن | 6b11dd4025d7cee822b14056 |
@@ -13,3 +13,4 @@
 | 2026-12-11 | rithaa | owner clip09 | (not shown) | كأنه ما مات أحد غيرك… | 6b11dd4bb1cc518ea181b85c |
 | 2026-12-12 | ulya | owner clip16 | أبو فراس الحمداني | لو تعرف شو اللي بينفعك… | 6b11dd4e30f847d3b8af610e |
 | 2026-12-13 | naqs | owner clip17 | (not shown) | عيّرك بنقصك؟ ومين الكامل؟ | 6b11dd51002cc6624da54632 |
+- 4 Dec 2026: all Dec 5–13 posts now use the v9 files (<slug>9.mp4).
