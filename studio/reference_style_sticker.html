@@ -134,11 +134,21 @@ function man3(x,y,s,o={}){
   ctx.fillStyle=skin;ctx.beginPath();ctx.ellipse(-33,-500,8,13,0.1,0,Math.PI*2);ctx.fill();          // one ear (viewer's left)
   ctx.beginPath();ctx.ellipse(2,-503,35,46,0.06,0,Math.PI*2);ctx.fill();
   ctx.fillStyle=skinS;ctx.globalAlpha=.32;ctx.beginPath();ctx.ellipse(-16,-503,18,42,0.06,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1;
-  // short trimmed beard + moustache, following the turn
-  ctx.fillStyle=beard;ctx.beginPath();ctx.moveTo(-27,-512);ctx.quadraticCurveTo(-30,-484,-18,-466);ctx.quadraticCurveTo(-2,-446,16,-450);
-  ctx.quadraticCurveTo(32,-458,37,-480);ctx.quadraticCurveTo(38,-492,36,-500);ctx.lineTo(32,-498);ctx.quadraticCurveTo(30,-480,22,-474);
-  ctx.quadraticCurveTo(10,-468,-2,-470);ctx.quadraticCurveTo(-14,-474,-20,-488);ctx.quadraticCurveTo(-23,-500,-23,-512);ctx.closePath();ctx.fill();
-  ctx.beginPath();ctx.moveTo(-6,-480);ctx.quadraticCurveTo(6,-489,20,-484);ctx.quadraticCurveTo(30,-482,33,-476);ctx.lineTo(30,-468);ctx.quadraticCurveTo(24,-476,16,-477);ctx.quadraticCurveTo(4,-478,-4,-473);ctx.lineTo(-8,-470);ctx.closePath();ctx.fill();
+  // short trimmed full beard with moustache: thin sideburn, beard along the jaw, short at the chin, neat moustache (3/4 view), faceless
+  {ctx.fillStyle='#22170F';
+   ctx.beginPath();ctx.moveTo(-31,-504);
+   ctx.quadraticCurveTo(-30,-488,-24,-476);            // thin sideburn down the near cheek
+   ctx.quadraticCurveTo(-12,-468,2,-470);              // lower cheek line
+   ctx.quadraticCurveTo(10,-471,14,-476);              // corner of the mouth
+   ctx.quadraticCurveTo(22,-474,30,-474);              // under the lip toward the far side
+   ctx.quadraticCurveTo(36,-476,37,-484);              // far cheek edge
+   ctx.quadraticCurveTo(39,-466,30,-456);              // far jaw
+   ctx.quadraticCurveTo(18,-446,2,-447);               // short chin
+   ctx.quadraticCurveTo(-22,-450,-31,-466);            // near jaw
+   ctx.quadraticCurveTo(-35,-484,-31,-504);ctx.closePath();ctx.fill();
+   // neat moustache above the mouth, joined to the beard at the corners
+   ctx.beginPath();ctx.moveTo(8,-476);ctx.quadraticCurveTo(18,-486,31,-483);ctx.quadraticCurveTo(37,-481,37,-474);ctx.lineTo(30,-471);ctx.quadraticCurveTo(20,-472,10,-470);ctx.closePath();ctx.fill();
+   ctx.strokeStyle='rgba(214,174,134,.55)';ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(16,-474);ctx.quadraticCurveTo(24,-476,32,-475);ctx.stroke();}
   // voluminous dark curly hair, swept back
   ctx.fillStyle=hair;ctx.beginPath();ctx.moveTo(-36,-506);ctx.quadraticCurveTo(-48,-544,-16,-552);ctx.quadraticCurveTo(10,-560,30,-548);ctx.quadraticCurveTo(44,-542,36,-520);
   ctx.quadraticCurveTo(24,-534,4,-536);ctx.quadraticCurveTo(-20,-534,-28,-512);ctx.closePath();ctx.fill();
