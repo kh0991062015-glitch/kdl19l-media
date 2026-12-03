@@ -31,7 +31,7 @@ Transparent PNG cutouts in `studio/characters/` (originals in `characters/raw/`,
 
 ## Publish
 - Copy the final MP4 to the repo root as `<slug>.mp4`, commit, push (`git -c push.negotiate=true push`). Public URL: `https://raw.githubusercontent.com/kh0991062015-glitch/kdl19l-media/main/<slug>.mp4`.
-- Buffer (organization `6b1189822720b17dff17157e`, Instagram channel `6b1189b98541f09ecb31572f`): `create_post`, schedulingType automatic, mode customScheduled, `dueAt` = 20:00 Europe/Berlin on the first day from today that has no kdl19l reel yet (check `list_posts`), Instagram metadata `{type:"reel", shouldShareToFeed:true}`, video `thumbnailOffset` = a hook frame in ms. One reel per day; never two on the same day. Free plan: max 10 queued posts.
+- Buffer (organization `6b1189822720b17dff17157e`, Instagram channel `6b1189b98541f09ecb31572f`): `create_post`, **schedulingType notification** (owner, 3 Dec 2026: every reel is published by him as an Instagram TRIAL REEL from Buffer's phone reminder — Buffer cannot post trial reels by itself), mode customScheduled, `dueAt` = 20:00 Europe/Berlin on the first day from today that has no kdl19l reel yet (check `list_posts`), Instagram metadata `{type:"reel", shouldShareToFeed:true}`, video `thumbnailOffset` = a hook frame in ms. One reel per day; never two on the same day. Free plan: max 10 queued posts.
 - Caption: line 1 = the hook; then the key verse in «…» and the poet; one short question or "منشن…" line; 4–6 Arabic hashtags.
 - Log the reel in `studio/LOG.md` (date, slug, source, poet, hook, Buffer post id).
 - Tell the owner in 2–3 lines: what was made, when it posts; after it posts, send the Instagram link.
