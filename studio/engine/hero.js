@@ -51,8 +51,9 @@ function drawSym2(t,sy,a){const k0=clamp((t-sy.t)/.35);let x=sy.x,y=sy.y,s=(sy.s
   else if(K==='feather')drawFeather(x,y,1.5*s);
   else if(K==='scroll')drawScroll(x,y,1.6*s);
   ctx.restore();}
+function drawSkyFlat(t,sy,a){ctx.save();ctx.globalAlpha*=a;const pf=(i,d)=>DP(t,sy.t,i,d);ctx.translate(sy.x,sy.y+Math.sin(t*1.4)*4);SH.crescent(t,sy,pf,sy.s||1);ctx.restore();if(sy.cover!=null&&t>=sy.cover){const cv=ioc((t-sy.cover)/1.0);ctx.save();ctx.globalAlpha*=a;ctx.translate(lerp(sy.x-520,sy.x+10,cv),sy.y+20);SH.cloud(t,sy,(i,d)=>DP(t,sy.cover-.2,i,d),(sy.s||1)*1.05);ctx.restore();}}
 function drawSymbols2(t,layer){const L=CFG.symbols||[];let i=-1;L.forEach((s,k)=>{if(t>=s.t)i=k;});if(i<0)return;const sy=L[i],nx=L[i+1];if(!!sy.behind!==(layer==='back'))return;
-  const outK=nx?clamp((t-nx.t+.1)/.1):0;let a=clamp((t-sy.t)/.12)*(1-outK)*(sy.end!=null?1-clamp((t-sy.end)/.3):1)*(1-BIGA);drawSym2(t,sy,a);}
+  const outK=nx?clamp((t-nx.t+.1)/.1):0;let a=clamp((t-sy.t)/.12)*(1-outK)*(sy.end!=null?1-clamp((t-sy.end)/.3):1)*(1-BIGA);(sy.kind==='moonCloudFlat'?drawSkyFlat:sy.flat?drawSym3:drawSym2)(t,sy,a);}
 function sceneIdx(t){const S=CFG.scenes;let i=0;S.forEach((s,k)=>{if(t>=s.t)i=k;});return i;}
 function drawSet(sc,t,back){for(const f of (sc.fx||[]))if(!!f.back===back)FX[f.type](t,f,sc);}
 function drawSceneChars(sc,t){drawChars(sc,t);}

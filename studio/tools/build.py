@@ -13,6 +13,7 @@ os.makedirs(d, exist_ok=True)
 shutil.copy("/home/claude/engine/index.html", f"{d}/index.html")
 shutil.copy("/home/claude/engine/mg.js", f"{d}/mg.js")
 shutil.copy("/home/claude/engine/hero.js", f"{d}/hero.js")
+shutil.copy("/home/claude/engine/sym3.js", f"{d}/sym3.js")
 if not os.path.exists(f"{d}/fonts"):
     shutil.copytree("/home/claude/kdl/fonts", f"{d}/fonts")
 if not os.path.exists(f"{d}/chars"):

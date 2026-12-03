@@ -130,7 +130,7 @@ let BIGA=0;function bigA(t){let m=0;for(const b of (CFG.big||[])){const end=b.en
 function drawBig(t){for(const b of (CFG.big||[])){const end=b.end??b.t+.8;if(t<b.t||t>end+.22)continue;const k=clamp((t-b.t)/.3),o=clamp((t-end)/.22);const a=eo(k)*(1-o);BIGA=Math.max(BIGA,a);
   ctx.save();ctx.globalAlpha=a;ctx.textAlign='center';ctx.direction='rtl';ctx.font=`700 ${b.size||250}px Amiri`;ctx.fillStyle=b.col||KEYC;ctx.shadowColor='rgba(20,4,12,.8)';ctx.shadowBlur=30;ctx.shadowOffsetY=10;
   ctx.translate(b.x??540,b.y??1080);const sc=(1.6-.6*outBackS(k))*(1+o*.5);ctx.scale(sc,sc);ctx.fillText(b.text,0,0);ctx.restore();}}
-</script><script src="mg.js"></script><script src="hero.js"></script><script>window.drawFrame=(t)=>(CFG&&CFG.hero?drawFrame2:drawFrame)(t);
+</script><script src="mg.js"></script><script src="sym3.js"></script><script src="hero.js"></script><script>window.drawFrame=(t)=>(CFG&&CFG.hero?drawFrame2:drawFrame)(t);
 window.ready=fetch('config.json').then(r=>r.json()).then(cfg=>{CFG=cfg;window.DUR=cfg.dur;
   const names=new Set();(cfg.hero?cfg.hero.poses:[]).forEach(p=>{names.add(p.n);if(p.walk)names.add(p.walk);});cfg.scenes.forEach(s=>{(s.chars||[]).forEach(c=>names.add(c.n));(s.fx||[]).forEach(f=>{if(f.type==='passers')names.add(f.who||'woman_walk');});});
   const icons=new Set();(cfg.symbols||[]).forEach(y=>icons.add(y.kind));cfg.scenes.forEach(s=>(s.fx||[]).forEach(f=>{if(f.type==='icon'){icons.add(f.name);if(f.name2)icons.add(f.name2);}}));
