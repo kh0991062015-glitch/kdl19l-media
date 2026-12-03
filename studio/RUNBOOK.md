@@ -42,3 +42,8 @@ Transparent PNG cutouts in `studio/characters/` (originals in `characters/raw/`,
 - FX types: moon(crescent), stars, bolt, petals, thread(cut), light, road, rain, tears, wind, flame, letter, door, hourglass(flip), passers(who), chest, birds, ripple, sun, book, chain(cut; keep at feet y≈1775 — never across the body), word, dim. Man alone x=540 h≈1150 (sit_sad h 900); with a prop on the right x=330.
 - Always check a preview sheet before the final render (text never covered, birds fade before the text area, no cross shapes).
 - Queue: Dec 4–13 are full (10/10 on Buffer free plan). Each day after a reel posts, one slot frees: make the next reel for the first free day (Dec 14, 15, …).
+
+## Owner feedback 3 Dec 2026 (late) — MUST follow
+- «بي اغلاط كثير بالرسومات»: do NOT use code-drawn objects (chain, hourglass, door, birds, book, letter, ripple, road, tears, chest glow). Use only the owner's character pictures + soft light/glow, dim, moon/sun disc, stars, petals, rain, wind.
+- Never let the man appear, enter or change pose on a word naming Iblis/الشيطان or anything evil — the man is never the evil one. Keep him on screen (same pose) through such words and change scenes on other words.
+- Keep scene changes few; avoid the man sliding in and out repeatedly.
