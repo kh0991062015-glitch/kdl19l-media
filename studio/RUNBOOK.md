@@ -15,15 +15,15 @@ Instagram account **kdl19l**: halal love and longing (classical Arabic love/long
 
 ## Design: the house style «سَكينة» (one style only)
 Start from `studio/reference_shawq.html` (renderer: `python3 studio/tools/render.py <dir> preview t1 t2 ...` and `... video out.mp4 30`, the dir must hold `index.html` and `fonts/`).
-- **One palette for every scene of every reel:** deep navy `#141B2E`/`#1E2640`, warm gold `#E2C27A`/`#F3DDA0`, sand/ivory `#E8D9BC`/`#F6EFE1`, one muted accent per reel at most (rose `#B4505E` or teal `#2F5D62`). Same soft golden light, same sky gradient family, same ground treatment. Scenes change by setting (room, garden, desert, house, hill, mosque courtyard…) — never by switching to a new colour world.
+- **One palette for every scene of every reel (owner, 3 Dec 2026: «حافظ الستايل يكون نفس اللون»):** the warm golden-cream world of the last scene of «شوق» (dawn): sky `#F0C48A` → `#FBE6C2`, walls/sand `#E8D3AE`/`#D7BF96`, ground `#B98E62`, wood `#7A5232`, gold lanterns `#B08A4E`, soft golden glow. Night or sad moments stay in the same family (dimmer, warmer, dusk amber `#C9925E` → `#8A6040`), never blue, green or purple. One muted accent at most (rose `#B4505E`). Scenes change by setting (room, garden, desert, house, hill, courtyard…), never by switching colour world. The dark text panel at the bottom stays.
 - **One scene per hemistich/sentence, and every key word gets its own visual event on its spoken word** (object appears, opens, lights, fades, moves). Nothing random; no frozen frame over ~0.8 s.
 - **No hearts, no ECG/pulse lines, no cross-like shapes** (no "+" from window bars, belts, lattices; only vertical slats). No music notes.
 - **Man:** faceless, long loose white thawb above the ankles, red-and-white shemagh (plain colour blocks, no grid pattern), long thick full beard, **no moustache**, broad shoulders, dignified; optional dark-brown bisht with thin gold edge for solemn scenes.
 - **Woman:** full hijab covering head and face, wide shapeless jilbab, calm dark colours; never touching the man; respectful distance; no romantic touching.
 - Vary framing, positions, poses and camera (push-in, pull-back, pan) — never the same pose twice in a row.
-- **Opening:** frame 0 must be the strongest image of the reel (flash-forward ~1.45 s) with a ≤ 8-word hook in Aref Ruqaa, large; then an arch-wipe into the story. Hook must not invent facts.
+- **Opening:** frame 0 must be the strongest image of the reel (flash-forward ~1.45 s), then an arch-wipe into the story. **No hook text on the video at all** (owner, 3 Dec 2026: «بلاها، ما تحطه بالفيديوهات القادمة») — the hook goes only in the caption's first line.
 - Bottom text panel: Amiri 700, ivory, key words gold, bayt as two lines; poet's name small in Reem Kufi; `@kdl19l` at the bottom; a small gold title pill at the top (one word for the theme).
-- Check a preview sheet before the final render: hook readable at phone size, no overlap, figures correct, no forbidden shapes.
+- Check a preview sheet before the final render: frame 0 striking, every scene in the same golden palette, no overlap, figures correct, no forbidden shapes.
 
 ## Publish
 - Copy the final MP4 to the repo root as `<slug>.mp4`, commit, push (`git -c push.negotiate=true push`). Public URL: `https://raw.githubusercontent.com/kh0991062015-glitch/kdl19l-media/main/<slug>.mp4`.
