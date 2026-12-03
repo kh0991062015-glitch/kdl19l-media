@@ -47,3 +47,8 @@ Transparent PNG cutouts in `studio/characters/` (originals in `characters/raw/`,
 - «بي اغلاط كثير بالرسومات»: do NOT use code-drawn objects (chain, hourglass, door, birds, book, letter, ripple, road, tears, chest glow). Use only the owner's character pictures + soft light/glow, dim, moon/sun disc, stars, petals, rain, wind.
 - Never let the man appear, enter or change pose on a word naming Iblis/الشيطان or anything evil — the man is never the evil one. Keep him on screen (same pose) through such words and change scenes on other words.
 - Keep scene changes few; avoid the man sliding in and out repeatedly.
+
+## Motion graphics (owner, 4 Dec 2026: «ضيف موشن جرافيك يمثل الكلام… وشي محرم لا تضيفو»)
+- Every key word gets a 3D icon (Microsoft Fluent Emoji 3D, MIT, in `studio/icons/`, copy to /home/claude/icons) via fx `{"type":"icon","name":"moon","t":..,"x":..,"y":..,"s":240,"end"?,"anim":"sway|drift|shake|spin","grey"?,"name2"?,"swap"?}` — pops in on the spoken word beside the man (x≈800 when man at 330; x≈860/220 when man centred), never over the text (y>700) or the face.
+- The icon must SHOW THE MEANING of the word (دنيا→moneybag, عفو→dove, فرج→locked→unlocked, منازل→hut, خلاص→brokenchain, الدهر→clock…).
+- Never anything haram or off-brand: no hearts, no music/instruments, no wine/cups, no crosses or cross-like ribbons (no gift icon), no faces/emoji faces, no magic wand, no eye/evil-eye, no Iblis/devil depiction (for Iblis use fire or just dim), no women's bodies, nothing romantic between the man and woman.

@@ -15,6 +15,8 @@ if not os.path.exists(f"{d}/fonts"):
     shutil.copytree("/home/claude/kdl/fonts", f"{d}/fonts")
 if not os.path.exists(f"{d}/chars"):
     shutil.copytree("/home/claude/kdl19l-media/studio/characters", f"{d}/chars", ignore=shutil.ignore_patterns('raw', '*.jpg'))
+if not os.path.exists(f"{d}/icons"):
+    shutil.copytree("/home/claude/icons", f"{d}/icons")
 cfg = json.load(open(cfgp))
 def P(x):
     if isinstance(x, list): return x
