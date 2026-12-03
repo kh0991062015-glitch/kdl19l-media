@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Amiri;src:url(fonts/amiri-arabic-700-normal.woff2);font-weight:700}
+@font-face{font-family:Amiri;src:url(fonts/amiri-arabic-400-normal.woff2);font-weight:400}
+@font-face{font-family:Ruqaa;src:url(fonts/aref-ruqaa-arabic-700-normal.woff2);font-weight:700}
+@font-face{font-family:Kufi;src:url(fonts/reem-kufi-arabic-500-normal.woff2);font-weight:500}
+html,body{margin:0;background:#000}canvas{display:block}
+</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// ===== Style «سَكينة» — calm illustrated Islamic scenes, one scene per hemistich =====
+const W=1080,H=1920,C=document.getElementById('c'),ctx=C.getContext('2d');
+const DUR=20.5, GOLD='#E2C27A', GOLD2='#F3DDA0', IVORY='#F6EFE1';
+const GY=1190; // ground line of the stage
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const ease=x=>{x=clamp(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const eo=x=>1-Math.pow(1-clamp(x),3);
+const outBack=x=>{x=clamp(x);const c1=1.5,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const at=(t,t0,d=0.45)=>eo((t-t0)/d);           // 0→1 starting at word time
+const lerp=(a,b,u)=>a+(b-a)*u;
+function mix(c1,c2,u){const p=c=>[parseInt(c.slice(1,3),16),parseInt(c.slice(3,5),16),parseInt(c.slice(5,7),16)];
+  const a=p(c1),b=p(c2);return `rgb(${a.map((v,i)=>Math.round(v+(b[i]-v)*u)).join(',')})`;}
+function grey(c,u){const v=parseInt(c.slice(1,3),16)*.3+parseInt(c.slice(3,5),16)*.59+parseInt(c.slice(5,7),16)*.11;const g=Math.round(v).toString(16).padStart(2,'0');return mix(c,'#'+g+g+g,u);}
+let rs=1;const rnd=()=>{rs=(rs*16807)%2147483647;return rs/2147483647};
+
+// ---------- text data (unchanged poem text) ----------
+const BAYT=[
+ {s:0.0,a:[['وبي',0.48],['شوقٌ',0.78,1],['إليكَ',1.10],['أعلَّ',1.72],['قلبي',2.30,1]],
+        b:[['وما',2.62],['لي',3.13],['غيرُ',3.64],['قربِكَ',3.88,1],['من',4.40],['طبيبِ',4.62,1]]},
+ {s:5.24,a:[['أغارُ',5.24,1],['عليكَ',5.88],['من',6.38],['خلَواتِ',6.56,1],['غيري',7.12]],
+        b:[['كما',7.58],['غارَ',7.92],['المحبُّ',8.18,1],['على',8.68],['الحبيبِ',8.96,1]]},
+ {s:9.64,a:[['وما',9.64],['أحظى',10.20],['إذا',11.98],['ما',12.30],['غبتَ',12.50,1],['عنّي',12.90]],
+        b:[['بحُسنٍ',13.38,1],['للزمانِ',13.94],['ولا',14.54],['بطيبِ',14.95,1]]},
+ {s:15.50,a:[['أُشاقُ',15.50,1],['إذا',16.40],['ذكرتُكَ',16.58,1],['من',17.12],['بعيدٍ',17.34,1]],
+        b:[['وأطرَبُ',17.74,1],['إنْ',18.76],['رأيتُكَ',18.95,1],['من',19.28],['قريبِ',19.48,1]]},
+];
+const SCENES=[ // [start, fn]
+ [0.0,s1],[2.62,s2],[5.24,s3],[7.58,s4],[9.64,s5],[13.38,s6],[15.50,s7],[17.74,s8]];
+
+// ================= CHARACTERS (faceless) =================
+// Man: long loose white thawb above the ankles, white ghutra, long thick beard, no moustache, no facial features.
+function man(x,y,s,o={}){
+  const f=o.face||1,pose=o.pose||'stand',t=o.t||0,g=o.grey||0;
+  const robe=grey(o.robe||'#ECE5D6',g),shade=grey(o.shade||'#C9BFAD',g),skin=grey('#A9876C',g),beard=grey('#231B16',g),cloth=grey('#F7F3EA',g);
+  ctx.save();ctx.translate(x,y);ctx.scale(s*f,s);
+  // soft ground shadow
+  ctx.fillStyle='rgba(0,0,0,.28)';ctx.beginPath();ctx.ellipse(0,2,95,14,0,0,Math.PI*2);ctx.fill();
+  const sway=Math.sin(t*1.6)*2;
+  if(pose==='sit'){
+    // crossed legs base
+    ctx.fillStyle=shade;ctx.beginPath();ctx.ellipse(8,-38,112,40,0,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle=robe;ctx.beginPath();ctx.ellipse(8,-46,104,34,0,0,Math.PI*2);ctx.fill();
+    // torso
+    ctx.fillStyle=robe;ctx.beginPath();ctx.moveTo(-52,-270);ctx.quadraticCurveTo(-64,-150,-62,-60);ctx.lineTo(62,-60);ctx.quadraticCurveTo(64,-160,50,-270);ctx.quadraticCurveTo(0,-292,-52,-270);ctx.fill();
+    ctx.fillStyle=shade;ctx.beginPath();ctx.moveTo(-52,-270);ctx.quadraticCurveTo(-64,-150,-62,-60);ctx.lineTo(-30,-60);ctx.quadraticCurveTo(-36,-170,-22,-282);ctx.fill();
+    headM(0,-300,skin,beard,cloth,shade,t);
+    // arm resting on knee
+    ctx.fillStyle=shade;ctx.beginPath();ctx.moveTo(30,-250);ctx.quadraticCurveTo(70,-170,96,-92);ctx.lineTo(74,-82);ctx.quadraticCurveTo(48,-160,14,-236);ctx.fill();
+    ctx.fillStyle=skin;ctx.beginPath();ctx.ellipse(92,-80,13,10,0.3,0,Math.PI*2);ctx.fill();
+    ctx.restore();return;}
+  const step=pose==='walk'?Math.sin(t*6):0;
+  // ankles + sandals (thawb above the ankles)
+  ctx.fillStyle=skin;ctx.fillRect(-30+step*6,-40,16,30);ctx.fillRect(12-step*6,-40,16,30);
+  ctx.fillStyle=grey('#5A4636',g);ctx.beginPath();ctx.ellipse(-20+step*6,-6,24,8,0,0,Math.PI*2);ctx.ellipse(24-step*6,-6,24,8,0,0,Math.PI*2);ctx.fill();
+  // thawb
+  ctx.fillStyle=robe;ctx.beginPath();ctx.moveTo(-58,-410);ctx.quadraticCurveTo(-74,-220,-80+sway,-36);ctx.quadraticCurveTo(0,-26,80+sway,-36);ctx.quadraticCurveTo(70,-230,58,-410);ctx.quadraticCurveTo(0,-436,-58,-410);ctx.fill();
+  ctx.fillStyle=shade;ctx.beginPath();ctx.moveTo(-58,-410);ctx.quadraticCurveTo(-74,-220,-80+sway,-36);ctx.quadraticCurveTo(-50,-31,-36+sway,-32);ctx.quadraticCurveTo(-46,-230,-26,-428);ctx.fill();
+  // two soft fold lines (no crossing shapes)
+  ctx.strokeStyle='rgba(120,105,85,.25)';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(18,-300);ctx.quadraticCurveTo(26,-170,30+sway,-44);ctx.moveTo(44,-250);ctx.quadraticCurveTo(52,-150,58+sway,-44);ctx.stroke();
+  // back arm
+  ctx.fillStyle=shade;ctx.beginPath();ctx.moveTo(-40,-400);ctx.quadraticCurveTo(-70,-300,-62,-215);ctx.lineTo(-40,-212);ctx.quadraticCurveTo(-46,-300,-20,-392);ctx.fill();
+  headM(0,-440,skin,beard,cloth,shade,t);
+  // front arm by pose
+  ctx.fillStyle=robe;ctx.strokeStyle='rgba(120,105,85,.35)';ctx.lineWidth=3;
+  if(pose==='chest'){const k=o.k??1;
+    ctx.beginPath();ctx.moveTo(34,-402);ctx.quadraticCurveTo(lerp(70,62,k),lerp(-300,-330,k),lerp(56,22,k),lerp(-220,-338,k));ctx.lineTo(lerp(34,8,k),lerp(-214,-318,k));ctx.quadraticCurveTo(lerp(44,36,k),-310,14,-392);ctx.fill();ctx.stroke();
+    ctx.fillStyle=skin;ctx.beginPath();ctx.ellipse(lerp(46,10,k),lerp(-210,-330,k),14,11,0,0,Math.PI*2);ctx.fill();}
+  else if(pose==='raise'){const k=o.k??1; // hand slightly raised (greeting / reaching)
+    ctx.beginPath();ctx.moveTo(34,-402);ctx.quadraticCurveTo(80,-330,lerp(56,110,k),lerp(-220,-300,k));ctx.lineTo(lerp(34,96,k),lerp(-214,-286,k));ctx.quadraticCurveTo(48,-320,14,-392);ctx.fill();ctx.stroke();
+    ctx.fillStyle=skin;ctx.beginPath();ctx.ellipse(lerp(46,112,k),lerp(-210,-304,k),14,11,0,0,Math.PI*2);ctx.fill();}
+  else{ctx.beginPath();ctx.moveTo(34,-402);ctx.quadraticCurveTo(66+step*10,-300,56+step*14,-214);ctx.lineTo(34+step*14,-210);ctx.quadraticCurveTo(42,-300,14,-392);ctx.fill();ctx.stroke();
+    ctx.fillStyle=skin;ctx.beginPath();ctx.ellipse(46+step*14,-204,13,11,0,0,Math.PI*2);ctx.fill();}
+  ctx.restore();
+}
+function headM(hx,hy,skin,beard,cloth,shade,t){
+  // faceless head (profile facing +x)
+  ctx.fillStyle=skin;ctx.beginPath();ctx.ellipse(hx+6,hy,30,36,0,0,Math.PI*2);ctx.fill();
+  // long thick beard from the jaw/chin only (upper lip left bare: no moustache)
+  ctx.fillStyle=beard;ctx.beginPath();
+  ctx.moveTo(hx-6,hy+14);ctx.quadraticCurveTo(hx+20,hy+30,hx+34,hy+20); // jawline (below the lip line)
+  ctx.quadraticCurveTo(hx+42,hy+70,hx+22,hy+112);   // long front edge
+  ctx.quadraticCurveTo(hx+12,hy+124,hx+2,hy+112);   // rounded tip
+  ctx.quadraticCurveTo(hx-16,hy+70,hx-12,hy+26);ctx.closePath();ctx.fill();
+  ctx.strokeStyle='rgba(255,255,255,.07)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(hx+14,hy+34);ctx.quadraticCurveTo(hx+20,hy+70,hx+12,hy+100);ctx.stroke();
+  // white ghutra draped over head and down the back
+  ctx.fillStyle=cloth;ctx.beginPath();
+  ctx.moveTo(hx+40,hy-6);ctx.quadraticCurveTo(hx+40,hy-50,hx+2,hy-48);ctx.quadraticCurveTo(hx-40,hy-46,hx-44,hy);
+  ctx.quadraticCurveTo(hx-56,hy+60,hx-62,hy+92);ctx.lineTo(hx-26,hy+96);ctx.quadraticCurveTo(hx-22,hy+40,hx-10,hy+4);
+  ctx.quadraticCurveTo(hx+14,hy-22,hx+40,hy-6);ctx.fill();
+  ctx.fillStyle=shade;ctx.beginPath();ctx.moveTo(hx-44,hy);ctx.quadraticCurveTo(hx-56,hy+60,hx-62,hy+92);ctx.lineTo(hx-46,hy+94);ctx.quadraticCurveTo(hx-40,hy+40,hx-30,hy-8);ctx.fill();
+}
+// Woman: full hijab (head and face covered), wide loose jilbab, calm dark colours.
+function woman(x,y,s,o={}){
+  const f=o.face||1,t=o.t||0,g=o.grey||0,al=o.alpha??1;
+  const jil=grey(o.c1||'#262C40',g),khi=grey(o.c2||'#333B55',g),edge=grey('#1A1F2E',g);
+  ctx.save();ctx.globalAlpha*=al;ctx.translate(x,y);ctx.scale(s*f,s);
+  ctx.fillStyle='rgba(0,0,0,.28)';ctx.beginPath();ctx.ellipse(0,2,100,14,0,0,Math.PI*2);ctx.fill();
+  const sw=Math.sin(t*1.4)*3;
+  // jilbab: one wide, shapeless bell to the ground
+  ctx.fillStyle=jil;ctx.beginPath();ctx.moveTo(-36,-400);ctx.quadraticCurveTo(-96,-200,-104+sw,-4);ctx.quadraticCurveTo(0,10,104+sw,-4);ctx.quadraticCurveTo(96,-200,36,-400);ctx.fill();
+  ctx.fillStyle=edge;ctx.beginPath();ctx.moveTo(-36,-400);ctx.quadraticCurveTo(-96,-200,-104+sw,-4);ctx.quadraticCurveTo(-74,0,-60+sw,0);ctx.quadraticCurveTo(-64,-200,-20,-398);ctx.fill();
+  // khimar: covers head, face and falls wide over the shoulders to the waist
+  ctx.fillStyle=khi;ctx.beginPath();ctx.moveTo(0,-500);ctx.bezierCurveTo(48,-500,58,-460,56,-420);
+  ctx.quadraticCurveTo(96,-330,92+sw*.5,-250);ctx.quadraticCurveTo(0,-226,-92+sw*.5,-250);ctx.quadraticCurveTo(-96,-330,-56,-420);
+  ctx.bezierCurveTo(-58,-460,-48,-500,0,-500);ctx.fill();
+  ctx.strokeStyle='rgba(255,255,255,.06)';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(30,-420);ctx.quadraticCurveTo(60,-340,58,-262);ctx.stroke();
+  ctx.restore();
+}
+
+// ================= SET PIECES =================
+function sky(top,bot){const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,top);g.addColorStop(.62,bot);g.addColorStop(1,bot);ctx.fillStyle=g;ctx.fillRect(0,0,W,H);}
+function stars(n,seed,al,t){rs=seed;for(let i=0;i<n;i++){const x=rnd()*W,y=120+rnd()*820,r=rnd()*2.2+0.6,tw=.55+.45*Math.sin(t*2+i);
+  ctx.fillStyle=`rgba(255,246,225,${al*tw})`;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();}}
+function glow(x,y,r,col,a){const g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,col.replace('A',a));g.addColorStop(1,col.replace('A',0));ctx.fillStyle=g;ctx.fillRect(x-r,y-r,2*r,2*r);}
+function moon(x,y,r,a=1){glow(x,y,r*3.2,'rgba(255,236,190,A)',.22*a);ctx.fillStyle=`rgba(250,240,214,${a})`;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle=`rgba(220,205,170,${.35*a})`;ctx.beginPath();ctx.arc(x-r*.3,y-r*.2,r*.18,0,Math.PI*2);ctx.arc(x+r*.25,y+r*.3,r*.12,0,Math.PI*2);ctx.fill();}
+function archPath(x,y,w,h){ // pointed islamic arch, (x,y)=bottom centre
+  ctx.beginPath();ctx.moveTo(x-w/2,y);ctx.lineTo(x-w/2,y-h+w*.55);
+  ctx.quadraticCurveTo(x-w/2,y-h+w*.05,x,y-h);ctx.quadraticCurveTo(x+w/2,y-h+w*.05,x+w/2,y-h+w*.55);ctx.lineTo(x+w/2,y);ctx.closePath();}
+function domesCity(y,col,sc=1){ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(0,y);
+  const P=[[0,0],[80,-40],[130,-40],[150,-90,'d',60],[230,-40],[300,-60],[330,-60],[360,-150,'m'],[380,-60],[470,-50],[520,-110,'d',80],[600,-50],[700,-70],[760,-70],[790,-170,'m'],[810,-70],[900,-45],[960,-95,'d',50],[1080,-45]];
+  for(const p of P){const px=p[0],py=y+p[1]*sc;
+    if(p[2]==='d'){const r=p[3]*sc;ctx.lineTo(px-r,y-40*sc);ctx.arc(px,y-40*sc,r,Math.PI,0);ctx.lineTo(px+r,y-40*sc);}
+    else if(p[2]==='m'){ctx.lineTo(px-9,y+p[1]*sc*0.42);ctx.lineTo(px-9,py+30);ctx.lineTo(px,py);ctx.lineTo(px+9,py+30);ctx.lineTo(px+9,y+p[1]*sc*0.42);}
+    else ctx.lineTo(px,py);}
+  ctx.lineTo(W,H);ctx.lineTo(0,H);ctx.fill();}
+function lantern(x,y,s,lit,t){ctx.save();ctx.translate(x,y);ctx.scale(s,s);
+  if(lit>0)glow(0,40,240,'rgba(255,196,110,A)',.45*lit*(0.9+0.1*Math.sin(t*9)));
+  ctx.strokeStyle='#8A6A3A';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(0,-60);ctx.lineTo(0,0);ctx.stroke();
+  ctx.fillStyle='#B08A4E';ctx.beginPath();ctx.moveTo(-26,4);ctx.lineTo(26,4);ctx.lineTo(16,-8);ctx.lineTo(-16,-8);ctx.fill();
+  ctx.fillStyle=lit>0?mix('#5A4A36','#FFD58A',lit):'#5A4A36';ctx.beginPath();ctx.moveTo(-24,6);ctx.quadraticCurveTo(-34,44,-14,78);ctx.lineTo(14,78);ctx.quadraticCurveTo(34,44,24,6);ctx.fill();
+  ctx.strokeStyle='#B08A4E';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(-8,8);ctx.lineTo(-6,76);ctx.moveTo(8,8);ctx.lineTo(6,76);ctx.stroke();
+  ctx.fillStyle='#B08A4E';ctx.beginPath();ctx.moveTo(-16,78);ctx.lineTo(16,78);ctx.lineTo(0,98);ctx.fill();ctx.restore();}
+function particlesFlow(x0,y0,x1,y1,t,t0,n,col){const k=t-t0;if(k<0)return;
+  for(let i=0;i<n;i++){const ph=((k*0.55+i/n)%1),u=ph,cx=lerp(x0,x1,u),cy=lerp(y0,y1,u)-Math.sin(u*Math.PI)*160+Math.sin(i*3+k*3)*14;
+    const a=Math.sin(u*Math.PI)*clamp(k/0.4);ctx.fillStyle=col.replace('A',a);ctx.beginPath();ctx.arc(cx,cy,3+2*Math.sin(i),0,Math.PI*2);ctx.fill();}}
+
+// ================= SCENES =================
+// S1 «وبي شوقٌ إليكَ أعلَّ قلبي» — night room, arched window, longing drifting toward the moon, hand on the aching chest
+function s1(t){
+  sky('#0E1428','#1B2440');
+  // inner wall
+  ctx.fillStyle='#1E2338';ctx.fillRect(0,0,W,H);
+  ctx.fillStyle='#262C45';ctx.fillRect(0,GY,W,H-GY);
+  // window
+  ctx.save();archPath(735,1080,380,640);ctx.clip();
+  sky('#0B1330','#2B3A66');stars(40,3,.9,t);
+  const mb=at(t,1.10,0.6);moon(800,600,58,0.7+0.3*mb);glow(800,600,320,'rgba(255,230,170,A)',.25*mb);
+  domesCity(1080,'#141B33',.8);ctx.restore();
+  ctx.lineWidth=14;ctx.strokeStyle='#3A3352';archPath(735,1080,380,640);ctx.stroke();
+  ctx.lineWidth=4;ctx.strokeStyle=GOLD;ctx.globalAlpha=.55;archPath(735,1080,404,664);ctx.stroke();ctx.globalAlpha=1;
+  // vertical slats only
+  ctx.strokeStyle='rgba(58,51,82,.9)';ctx.lineWidth=6;for(const sx of [672,735,798]){ctx.beginPath();ctx.moveTo(sx,560);ctx.lineTo(sx,1080);ctx.stroke();}
+  // sill + carpet
+  ctx.fillStyle='#3A3352';ctx.fillRect(525,1080,420,22);
+  ctx.fillStyle='#5B2E36';ctx.beginPath();ctx.ellipse(380,GY+50,330,48,0,0,Math.PI*2);ctx.fill();
+  ctx.strokeStyle='rgba(226,194,122,.35)';ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(380,GY+50,300,38,0,0,Math.PI*2);ctx.stroke();
+  // «شوق»: light motes drift from his chest to the window
+  particlesFlow(330,820,760,640,t,0.78,22,'rgba(255,224,160,A)');
+  // man; on «أعلَّ قلبي» hand to chest, the chest light dims (ache)
+  const hk=at(t,1.72,0.5);man(300,GY+40,1.18,{pose:'chest',k:hk,t});
+  const ache=at(t,1.72,0.4)*(1-0.6*at(t,2.30,0.5));glow(318,GY+40-1.18*340,90,'rgba(255,200,140,A)',.55*ache);
+}
+// S2 «وما لي غيرُ قربِكَ من طبيبِ» — seated alone, empty place beside him glows, remedies on the shelf fade (no cure)
+function s2(t){
+  sky('#1C1712','#2A2119');
+  ctx.fillStyle='#2B2219';ctx.fillRect(0,0,W,GY);ctx.fillStyle='#3A2D21';ctx.fillRect(0,GY,W,H-GY);
+  // wall niche arch
+  ctx.fillStyle='#241C15';archPath(540,GY-40,560,820);ctx.fill();
+  ctx.strokeStyle='rgba(226,194,122,.35)';ctx.lineWidth=4;archPath(540,GY-40,584,844);ctx.stroke();
+  lantern(540,330,1.3,1,t);
+  // shelf with remedies (طبيب): jars + mortar; they grey out on «طبيب»
+  const dim=at(t,4.62,0.7),gg=at(t,3.64,0.6)*.4+dim*.6;
+  ctx.fillStyle='#4A3A29';ctx.fillRect(650,690,300,16);
+  const jar=(x,h,c)=>{ctx.fillStyle=grey(c,gg);ctx.globalAlpha=1-0.45*dim;ctx.beginPath();ctx.moveTo(x-22,690);ctx.quadraticCurveTo(x-30,690-h*.6,x-14,690-h);ctx.lineTo(x+14,690-h);ctx.quadraticCurveTo(x+30,690-h*.6,x+22,690);ctx.fill();
+    ctx.fillStyle=grey('#8C6B45',gg);ctx.fillRect(x-14,690-h-12,28,12);ctx.globalAlpha=1;};
+  jar(690,80,'#3E7A6E');jar(750,110,'#7A3E4E');jar(810,70,'#3E5A8A');
+  ctx.fillStyle=grey('#9C8460',gg);ctx.globalAlpha=1-0.45*dim;ctx.beginPath();ctx.moveTo(860,690);ctx.quadraticCurveTo(880,640,920,640);ctx.lineTo(924,690);ctx.fill();
+  ctx.fillStyle=grey('#6E8F4E',gg);for(let i=0;i<4;i++){ctx.beginPath();ctx.ellipse(892+i*8,630-i*6,6,14,0.5,0,Math.PI*2);ctx.fill();}ctx.globalAlpha=1;
+  // floor cushions: his, and the empty one beside him («قربك») glowing gold
+  ctx.fillStyle='#5B3A2A';ctx.beginPath();ctx.ellipse(330,GY+30,170,34,0,0,Math.PI*2);ctx.fill();
+  const near=at(t,3.88,0.6);
+  ctx.fillStyle=mix('#4A3226','#6A4A2E',near);ctx.beginPath();ctx.ellipse(720,GY+30,150,30,0,0,Math.PI*2);ctx.fill();
+  if(near>0){glow(720,GY-60,300,'rgba(255,210,140,A)',.35*near);ctx.strokeStyle=`rgba(243,221,160,${.8*near})`;ctx.lineWidth=3;ctx.setLineDash([10,10]);ctx.beginPath();ctx.ellipse(720,GY+30,160,36,0,0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);}
+  man(330,GY+20,1.05,{pose:'sit',t});
+}
+// S3 «أغارُ عليكَ من خلَواتِ غيري» — he guards the door of the house; she is inside; the shutters close; strangers' shadows turn away
+function s3(t){
+  sky('#3A2236','#7A4A5E');stars(30,11,.7,t);moon(900,300,40,.8);
+  // house wall
+  ctx.fillStyle='#E9D2C8';ctx.fillRect(380,520,700,GY-520);
+  ctx.fillStyle='#D6B8AE';ctx.fillRect(380,520,700,28);
+  // doorway
+  ctx.fillStyle='#5A3E2A';archPath(560,GY,200,380);ctx.fill();ctx.strokeStyle='#8E6A45';ctx.lineWidth=8;archPath(560,GY,200,380);ctx.stroke();
+  ctx.fillStyle=GOLD;ctx.beginPath();ctx.arc(612,GY-170,7,0,Math.PI*2);ctx.fill();
+  // window with her silhouette behind; «عليك» lights it; «خلوات» the shutters slide closed
+  const lit=at(t,5.88,0.5),close=at(t,6.56,0.7);
+  ctx.save();archPath(870,980,240,380);ctx.clip();
+  ctx.fillStyle=mix('#2A2419','#F1C97E',lit);ctx.fillRect(700,560,360,440);
+  woman(870,1180,0.78,{t,alpha:lit});
+  // shutters (two wooden leaves sliding in from both sides)
+  ctx.fillStyle='#6B4A30';const sw=120*close;ctx.fillRect(750,560,sw,440);ctx.fillRect(990-sw,560,sw,440);
+  ctx.strokeStyle='rgba(40,25,15,.6)';ctx.lineWidth=4;for(let i=1;i<5;i++){ctx.beginPath();ctx.moveTo(750+i*sw/5,560);ctx.lineTo(750+i*sw/5,1000);ctx.moveTo(990-i*sw/5,560);ctx.lineTo(990-i*sw/5,1000);ctx.stroke();}
+  ctx.restore();ctx.strokeStyle='#8E6A45';ctx.lineWidth=8;archPath(870,980,240,380);ctx.stroke();
+  ctx.fillStyle='#5E3A4A';ctx.fillRect(0,GY,W,H-GY);
+  lantern(440,700,0.9,0.6+0.4*at(t,5.24,0.4),t);
+  // «غيري»: distant shadows of others appear, then turn away and vanish
+  const o=at(t,7.12,0.25),gone=at(t,7.35,0.25);
+  for(let i=0;i<3;i++){ctx.save();ctx.globalAlpha=.45*o*(1-gone);ctx.filter='blur(2px)';man(60+i*90,GY+10,0.5,{robe:'#3A4058',shade:'#2A2F44',face:-1});ctx.restore();}
+  // the man stands guard at the door, facing outward
+  man(330,GY+30,1.12,{pose:'stand',face:-1,t});
+}
+// S4 «كما غارَ المحبُّ على الحبيبِ» — a walled garden; the gate closes; a single rose is kept and blooms
+function s4(t){
+  sky('#17323A','#3F6B66');
+  glow(540,560,600,'rgba(255,220,170,A)',.18);
+  // back hills + cypress
+  ctx.fillStyle='#24474A';ctx.beginPath();ctx.moveTo(0,880);ctx.quadraticCurveTo(300,780,560,860);ctx.quadraticCurveTo(820,930,1080,820);ctx.lineTo(1080,H);ctx.lineTo(0,H);ctx.fill();
+  for(const cx of [130,960]){ctx.fillStyle='#1B3A3A';ctx.beginPath();ctx.ellipse(cx,780,34,150,0,0,Math.PI*2);ctx.fill();}
+  // garden wall with a gate
+  ctx.fillStyle='#D9C6A2';ctx.fillRect(0,930,W,GY-930);ctx.fillStyle='#C2AE89';ctx.fillRect(0,920,W,22);
+  // inside the gate: the rose
+  ctx.save();archPath(700,GY,300,420);ctx.clip();
+  ctx.fillStyle='#2E5A4F';ctx.fillRect(540,760,320,440);glow(700,960,260,'rgba(255,214,150,A)',.4*at(t,8.96,0.6));
+  const bl=outBack(clamp((t-8.96)/0.7));
+  ctx.strokeStyle='#2F6B3E';ctx.lineWidth=7;ctx.beginPath();ctx.moveTo(700,GY);ctx.quadraticCurveTo(690,1080,700,990);ctx.stroke();
+  ctx.fillStyle='#3E7A48';ctx.beginPath();ctx.ellipse(676,1080,26,12,-0.6,0,Math.PI*2);ctx.ellipse(724,1050,26,12,0.6,0,Math.PI*2);ctx.fill();
+  const rr=14+30*bl;ctx.fillStyle='#B4505E';for(let i=0;i<6;i++){const a=i/6*Math.PI*2+0.3;ctx.beginPath();ctx.ellipse(700+Math.cos(a)*rr*.45,980+Math.sin(a)*rr*.35,rr*.55,rr*.42,a,0,Math.PI*2);ctx.fill();}
+  ctx.fillStyle='#8E3444';ctx.beginPath();ctx.arc(700,978,rr*.42,0,Math.PI*2);ctx.fill();
+  // gate leaves close on «غارَ»
+  const g=at(t,7.92,0.7);ctx.fillStyle='#6B4A30';ctx.fillRect(550,760,150*g*0.55,440);ctx.fillRect(850-150*g*0.55,760,150*g*0.55,440);
+  ctx.restore();
+  ctx.strokeStyle='#A88C62';ctx.lineWidth=10;archPath(700,GY,300,420);ctx.stroke();
+  ctx.fillStyle='#4A3C2C';ctx.fillRect(0,GY,W,H-GY);
+  // the lover stands beside the gate; on «المحبّ» a warm light falls on him
+  glow(930,GY-260,260,'rgba(255,214,150,A)',.4*at(t,8.18,0.5));
+  man(930,GY+30,1.02,{pose:'chest',k:at(t,8.18,0.5),face:-1,t});
+}
+// S5 «وما أحظى إذا ما غبتَ عنّي» — desert night; her footprints ahead fade on «غبت»; he sits on a rock on «عنّي»
+function s5(t){
+  sky('#0B1020','#23263A');stars(70,21,.9*(1-0.5*at(t,12.5,1)),t);moon(240,330,34,.75);
+  ctx.fillStyle='#2E2A36';ctx.beginPath();ctx.moveTo(0,860);ctx.quadraticCurveTo(360,800,700,850);ctx.quadraticCurveTo(900,880,1080,840);ctx.lineTo(1080,H);ctx.lineTo(0,H);ctx.fill();
+  ctx.fillStyle='#3D3640';ctx.beginPath();ctx.moveTo(0,1000);ctx.quadraticCurveTo(500,930,1080,1010);ctx.lineTo(1080,H);ctx.lineTo(0,H);ctx.fill();
+  // road to the horizon
+  ctx.fillStyle='#4A4250';ctx.beginPath();ctx.moveTo(470,H);ctx.lineTo(760,H);ctx.lineTo(560,860);ctx.lineTo(548,860);ctx.fill();
+  // footprints going away; on «غبتَ» they vanish from near to far
+  const v=clamp((t-12.5)/0.7);
+  for(let i=0;i<14;i++){const u=i/14,y=lerp(1500,880,u),x=lerp(620,555,u)+(i%2?12:-12)*(1-u),sc=lerp(1,.15,u);
+    const a=clamp(1-(v*1.4-u*0.4))*0.8;ctx.fillStyle=`rgba(20,18,26,${a})`;ctx.beginPath();ctx.ellipse(x,y,12*sc,20*sc,0,0,Math.PI*2);ctx.fill();}
+  // repeated «وما أحظى»: wind lifts sand twice
+  for(const w0 of [9.64,10.70]){const k=t-w0;if(k>0&&k<1.2){for(let i=0;i<26;i++){rs=i*31+7;const x=(rnd()*W+k*700)%W,y=1060+rnd()*300;ctx.fillStyle=`rgba(200,180,160,${.35*(1-k/1.2)})`;ctx.fillRect(x,y,14,2);}}}
+  // dry shrub
+  ctx.strokeStyle='#6A5A50';ctx.lineWidth=4;const sw=Math.sin(t*2)*6;for(let i=0;i<6;i++){ctx.beginPath();ctx.moveTo(900,1180);ctx.quadraticCurveTo(900+(i-3)*12,1130,900+(i-3)*26+sw,1090-i%2*20);ctx.stroke();}
+  // rock + man: standing, then sits on «عنّي»
+  ctx.fillStyle='#57505C';ctx.beginPath();ctx.ellipse(300,1300,130,50,0,0,Math.PI*2);ctx.fill();
+  const sit=t>=12.9;man(300,sit?1290:1320,0.95,{pose:sit?'sit':'stand',t,face:1});
+}
+// S6 «بحُسنٍ للزمانِ ولا بطيبِ» — beauty of the season blooms, the sun runs its course, incense rises… all of it turns grey
+function s6(t){
+  const d=at(t,14.95,0.9)*0.75+at(t,13.94,0.8)*0.2; // desaturation: nothing pleases in absence
+  const su=clamp((t-13.94)/1.4);
+  sky(grey('#7FB2C4',d),grey('#F2D9B0',d));
+  // the sun crossing the sky («الزمان»)
+  const sx=lerp(140,940,su),sy=780-Math.sin(su*Math.PI)*420;glow(sx,sy,240,'rgba(255,230,160,A)',.6*(1-d*0.6));
+  ctx.fillStyle=grey('#FFE3A0',d);ctx.beginPath();ctx.arc(sx,sy,54,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle=grey('#8FB07A',d);ctx.beginPath();ctx.moveTo(0,980);ctx.quadraticCurveTo(540,880,1080,990);ctx.lineTo(1080,H);ctx.lineTo(0,H);ctx.fill();
+  ctx.fillStyle=grey('#6E9A62',d);ctx.fillRect(0,GY-40,W,H-GY+40);
+  // flowers bloom on «بحسن»
+  const b=outBack(clamp((t-13.38)/0.6));rs=77;
+  for(let i=0;i<22;i++){const x=40+rnd()*1000,y=1040+rnd()*170,c=['#E07A8A','#F2B84B','#C98BD9','#F4F0E6'][i%4],r=(10+rnd()*10)*b;
+    ctx.strokeStyle=grey('#4E7A44',d);ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x,y+40);ctx.lineTo(x,y);ctx.stroke();
+    ctx.fillStyle=grey(c,d);for(let p=0;p<5;p++){const a=p/5*Math.PI*2;ctx.beginPath();ctx.ellipse(x+Math.cos(a)*r*.6,y+Math.sin(a)*r*.6,r*.5,r*.32,a,0,Math.PI*2);ctx.fill();}
+    ctx.fillStyle=grey('#FFE9A8',d);ctx.beginPath();ctx.arc(x,y,r*.28,0,Math.PI*2);ctx.fill();}
+  // incense burner (مبخرة) in the foreground; «بطيب» smoke rises, then fades grey
+  const mx=720,my=GY+120;ctx.fillStyle=grey('#7A5530',d*.6);
+  ctx.beginPath();ctx.moveTo(mx-60,my);ctx.lineTo(mx+60,my);ctx.lineTo(mx+40,my-40);ctx.lineTo(mx-40,my-40);ctx.fill();
+  ctx.fillStyle=grey('#B48A4E',d*.6);ctx.fillRect(mx-28,my-110,56,70);ctx.beginPath();ctx.moveTo(mx-50,my-110);ctx.lineTo(mx+50,my-110);ctx.lineTo(mx+30,my-140);ctx.lineTo(mx-30,my-140);ctx.fill();
+  const sm=clamp((t-14.95)/0.4);
+  for(let i=0;i<18;i++){const ph=((t*0.35+i/18)%1);const y=my-150-ph*520,x=mx+Math.sin(ph*7+i)*40*ph;
+    ctx.fillStyle=`rgba(235,235,240,${sm*(1-ph)*0.35*(1-d*0.5)})`;ctx.beginPath();ctx.arc(x,y,16+ph*40,0,Math.PI*2);ctx.fill();}
+}
+// S7 «أُشاقُ إذا ذكرتُكَ من بعيدٍ» — dusk hills; a far house with one lit window; memory travels to it; the view widens (distance)
+function s7(t){
+  const z=lerp(1.12,0.9,ease((t-17.1)/0.9));
+  ctx.save();ctx.translate(540,1000);ctx.scale(z,z);ctx.translate(-540,-1000);
+  sky('#2A2342','#D98E6A');glow(540,900,700,'rgba(255,190,140,A)',.35);
+  ctx.fillStyle='#5A3E5A';ctx.beginPath();ctx.moveTo(-200,900);ctx.quadraticCurveTo(300,820,700,880);ctx.quadraticCurveTo(1000,920,1300,860);ctx.lineTo(1300,2200);ctx.lineTo(-200,2200);ctx.fill();
+  // the far house on the horizon (right); window lights on «ذكرتك»
+  const wl=at(t,16.58,0.6);ctx.fillStyle='#3A2A40';ctx.fillRect(840,830,90,60);ctx.beginPath();ctx.moveTo(830,832);ctx.lineTo(885,800);ctx.lineTo(940,832);ctx.fill();
+  ctx.fillStyle=mix('#4A3A50','#FFD58A',wl);ctx.fillRect(876,848,18,22);if(wl>0)glow(885,860,120,'rgba(255,214,140,A)',.6*wl);
+  ctx.fillStyle='#3E2A44';ctx.beginPath();ctx.moveTo(-200,1060);ctx.quadraticCurveTo(250,950,560,1030);ctx.quadraticCurveTo(820,1100,1300,1040);ctx.lineTo(1300,2200);ctx.lineTo(-200,2200);ctx.fill();
+  // winding path to the far house
+  ctx.strokeStyle='rgba(240,200,160,.35)';ctx.lineWidth=10;ctx.beginPath();ctx.moveTo(250,1190);ctx.bezierCurveTo(600,1120,500,980,880,895);ctx.stroke();
+  // memory: a ribbon of light travels from him to the window («ذكرتك»)
+  particlesFlow(250,920,885,860,t,16.58,26,'rgba(255,226,170,A)');
+  ctx.fillStyle='#2C1F33';ctx.beginPath();ctx.moveTo(-200,1180);ctx.quadraticCurveTo(250,1120,520,1200);ctx.lineTo(1300,1300);ctx.lineTo(1300,2200);ctx.lineTo(-200,2200);ctx.fill();
+  man(230,1178,0.9,{pose:'sit',t,robe:'#4A3550',shade:'#382842'});
+  ctx.restore();
+}
+// S8 «وأطرَبُ إنْ رأيتُكَ من قريبِ» — dawn; birds rise and lanterns light; the door opens, she is there; he comes near (respectful distance)
+function s8(t){
+  sky('#D99AA0','#F7E4DA');
+  const sun=at(t,17.74,1.5);glow(540,760-200*sun,520,'rgba(255,240,200,A)',.7);
+  ctx.fillStyle='#FFF4DA';ctx.beginPath();ctx.arc(540,760-200*sun,70,0,Math.PI*2);ctx.fill();
+  // birds rising on «وأطرب»
+  const bk=t-17.74;if(bk>0){for(let i=0;i<9;i++){const x=200+i*80+bk*60*(i%2?1:-1)*0.4,y=950-bk*(130+i*14)-i*10,wf=Math.sin(bk*14+i)*10;
+    ctx.strokeStyle=`rgba(70,55,45,${clamp(1-bk/3)})`;ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(x-18,y-wf);ctx.quadraticCurveTo(x-6,y-4,x,y);ctx.quadraticCurveTo(x+6,y-4,x+18,y-wf);ctx.stroke();}}
+  // house front
+  ctx.fillStyle='#F2E0D6';ctx.fillRect(560,600,520,GY-600);ctx.fillStyle='#E2C6BA';ctx.fillRect(560,590,520,26);
+  // door opens on «رأيتك»; warm light; she stands inside the doorway
+  const op=at(t,18.95,0.7);
+  ctx.save();archPath(790,GY,230,430);ctx.clip();
+  ctx.fillStyle=mix('#5A3440','#FFE6D8',op);ctx.fillRect(660,740,260,460);
+  woman(790,GY-6,0.74,{t,alpha:op});
+  ctx.fillStyle='#7A5232';ctx.fillRect(675,740,115*(1-op),460);ctx.fillRect(790+115*op,740,115*(1-op),460);
+  ctx.restore();ctx.strokeStyle='#A87E4E';ctx.lineWidth=10;archPath(790,GY,230,430);ctx.stroke();
+  if(op>0)glow(790,1000,420,'rgba(255,214,150,A)',.4*op);
+  // lanterns light one after another
+  lantern(640,690,0.8,at(t,17.9,0.4),t);lantern(940,690,0.8,at(t,18.2,0.4),t);
+  ctx.fillStyle='#A86F7A';ctx.fillRect(0,GY,W,H-GY);
+  // vines with small blossoms
+  rs=5;for(let i=0;i<10;i++){const x=570+rnd()*500,y=620+rnd()*60;ctx.fillStyle=['#E58A9A','#F4F0E6','#F2B84B'][i%3];ctx.beginPath();ctx.arc(x,y,7*at(t,18.0+i*0.05,0.4),0,Math.PI*2);ctx.fill();}
+  // he walks closer on «قريب», stops at a respectful distance
+  const w=ease((t-19.1)/0.9),mxp=lerp(170,450,w);
+  man(mxp,GY+30,1.1,{pose:w>0&&w<1?'walk':(t>19.9?'raise':'stand'),k:at(t,19.95,0.4),t});
+}
+
+// ================= COMPOSITION =================
+function sceneIndex(t){let i=0;for(let k=0;k<SCENES.length;k++)if(t>=SCENES[k][0])i=k;return i;}
+function drawScene(i,t){const st=SCENES[i][0];const k=t-st;const z=1+0.035*clamp(k/3);
+  ctx.save();ctx.translate(540,1000);ctx.scale(z,z);ctx.translate(-540,-1000);SCENES[i][1](t);ctx.restore();}
+function stage(t){
+  // flash-forward hook: open on the strongest image (the door opening at dawn), then the story starts
+  const FF=1.45;
+  if(t<FF){drawScene(7,19.15+t*0.55);return;}
+  if(t<FF+0.5){drawScene(7,19.15+FF*0.55);ctx.save();const e=ease((t-FF)/0.5);archPath(540,1900,lerp(60,1900,e),lerp(120,3000,e));ctx.clip();drawScene(0,t);ctx.restore();
+    ctx.save();ctx.strokeStyle=`rgba(243,221,160,${.9*(1-e)})`;ctx.lineWidth=6;archPath(540,1900,lerp(60,1900,e),lerp(120,3000,e));ctx.stroke();ctx.restore();return;}
+  const i=sceneIndex(t),st=SCENES[i][0],tr=clamp((t-st)/0.5);
+  if(i>0&&tr<1){ drawScene(i-1,t);
+    // reveal the new scene through a growing pointed arch (Islamic window wipe)
+    ctx.save();const e=ease(tr);archPath(540,1900,lerp(60,1900,e),lerp(120,3000,e));ctx.clip();drawScene(i,t);ctx.restore();
+    ctx.save();ctx.strokeStyle=`rgba(243,221,160,${.9*(1-e)})`;ctx.lineWidth=6;archPath(540,1900,lerp(60,1900,e),lerp(120,3000,e));ctx.stroke();ctx.restore();
+  } else drawScene(i,t);
+}
+function lineLayout(words,size){ctx.font=`700 ${size}px Amiri`;const sp=size*0.28;
+  const ws=words.map(w=>ctx.measureText(w[0]).width);const tot=ws.reduce((a,b)=>a+b,0)+sp*(words.length-1);
+  let x=540+tot/2;const pos=[];for(let i=0;i<words.length;i++){pos.push(x-ws[i]/2);x-=ws[i]+sp;}return {pos,tot};}
+function drawLine(words,y,t,size,fade){
+  let {pos,tot}=lineLayout(words,size);if(tot>W-140){size*= (W-140)/tot;({pos}=lineLayout(words,size));}
+  ctx.textAlign='center';ctx.direction='rtl';
+  words.forEach((w,i)=>{const k=clamp((t-w[1]+0.05)/0.3);if(k<=0)return;const lift=(1-eo(k))*24;
+    ctx.save();ctx.globalAlpha=eo(k)*fade;ctx.font=`700 ${size}px Amiri`;
+    if(w[2]){ctx.fillStyle=GOLD2;ctx.shadowColor='rgba(226,194,122,.75)';ctx.shadowBlur=22*(1-k)+8;
+      const sc=1+0.16*(1-outBack(k));ctx.translate(pos[i],y-lift);ctx.scale(sc,sc);ctx.fillText(w[0],0,0);}
+    else{ctx.fillStyle=IVORY;ctx.shadowColor='rgba(0,0,0,.8)';ctx.shadowBlur=12;ctx.shadowOffsetY=5;ctx.fillText(w[0],pos[i],y-lift);}
+    ctx.restore();});}
+function textPanel(t){
+  const g=ctx.createLinearGradient(0,1250,0,H);g.addColorStop(0,'rgba(10,11,20,0)');g.addColorStop(.22,'rgba(10,11,20,.86)');g.addColorStop(1,'rgba(8,9,16,.96)');
+  ctx.fillStyle=g;ctx.fillRect(0,1250,W,H-1250);
+  // fine gold ornament band
+  ctx.strokeStyle='rgba(226,194,122,.45)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(120,1352);ctx.lineTo(470,1352);ctx.moveTo(610,1352);ctx.lineTo(960,1352);ctx.stroke();
+  ctx.fillStyle=GOLD;ctx.beginPath();ctx.moveTo(540,1338);ctx.lineTo(552,1352);ctx.lineTo(540,1366);ctx.lineTo(528,1352);ctx.fill();
+  let bi=0;for(let k=0;k<BAYT.length;k++)if(t>=BAYT[k].s)bi=k;const b=BAYT[bi],nb=BAYT[bi+1];
+  const fade=nb?1-clamp((t-(nb.s-0.18))/0.18):1;
+  drawLine(b.a,1470,t,90,fade);drawLine(b.b,1600,t,90,fade);
+  ctx.save();ctx.textAlign='center';ctx.direction='rtl';ctx.globalAlpha=.6*clamp((t-2.2)/0.6);ctx.fillStyle=GOLD;ctx.font='500 40px Kufi';ctx.fillText('الشريف الرضي',540,1712);ctx.restore();
+  ctx.save();ctx.textAlign='center';ctx.globalAlpha=.45;ctx.fillStyle=IVORY;ctx.font='500 32px sans-serif';ctx.fillText('@kdl19l',540,1810);ctx.restore();
+}
+function titleAndHook(t){
+  const ha=t<1.8?1:1-clamp((t-1.8)/0.3);
+  if(ha>0){const sc=1+0.1*(1-outBack(clamp(t/0.35+0.4)));
+    ctx.save();ctx.translate(540,250);ctx.scale(sc,sc);ctx.globalAlpha=ha;ctx.textAlign='center';ctx.direction='rtl';
+    // soft plate behind the hook
+    const g=ctx.createRadialGradient(0,40,10,0,40,520);g.addColorStop(0,'rgba(8,10,20,.82)');g.addColorStop(1,'rgba(8,10,20,0)');ctx.fillStyle=g;ctx.fillRect(-540,-120,1080,330);
+    ctx.font='700 100px Ruqaa';ctx.shadowColor='rgba(0,0,0,.95)';ctx.shadowBlur=22;ctx.shadowOffsetY=6;
+    ctx.fillStyle=IVORY;ctx.fillText('شخصٌ واحد…',0,0);ctx.fillStyle='#FFE7A8';ctx.fillText('قلبك ما له طبيبٌ غيره',0,124);ctx.restore();}
+  const ta=clamp((t-2.0)/0.5);if(ta>0){ctx.save();ctx.globalAlpha=ta;ctx.textAlign='center';ctx.direction='rtl';
+    ctx.font='500 46px Kufi';const w=ctx.measureText('شوق').width+90;
+    ctx.fillStyle='rgba(10,12,22,.6)';const x=540-w/2,y=150;ctx.beginPath();ctx.roundRect(x,y,w,72,36);ctx.fill();
+    ctx.strokeStyle='rgba(226,194,122,.8)';ctx.lineWidth=2;ctx.stroke();ctx.fillStyle=GOLD2;ctx.fillText('شوق',540,202);ctx.restore();}
+}
+function drawFrame(t){
+  ctx.setTransform(1,0,0,1,0,0);ctx.filter='none';ctx.globalAlpha=1;
+  stage(t);
+  // soft vignette for depth
+  const v=ctx.createRadialGradient(540,900,420,540,900,1250);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.45)');ctx.fillStyle=v;ctx.fillRect(0,0,W,H);
+  textPanel(t);titleAndHook(t);
+  const ef=clamp((t-(DUR-0.3))/0.3);if(ef>0){ctx.fillStyle=`rgba(0,0,0,${ef*.5})`;ctx.fillRect(0,0,W,H);}
+}
+window.drawFrame=drawFrame;window.DUR=DUR;
+window.ready=Promise.all([document.fonts.load('700 90px Amiri'),document.fonts.load('700 90px Ruqaa'),document.fonts.load('500 40px Kufi')]).then(()=>{drawFrame(0.6);return true});
+</script></body></html>

@@ -15,7 +15,7 @@ Instagram account **kdl19l**: halal love and longing (classical Arabic love/long
 
 ## Design: the house style «سَكينة» (one style only)
 Start from `studio/reference_shawq.html` (renderer: `python3 studio/tools/render.py <dir> preview t1 t2 ...` and `... video out.mp4 30`, the dir must hold `index.html` and `fonts/`).
-- **One palette for every scene of every reel (owner, 3 Dec 2026: «حافظ الستايل يكون نفس اللون»):** the warm golden-cream world of the last scene of «شوق» (dawn): sky `#F0C48A` → `#FBE6C2`, walls/sand `#E8D3AE`/`#D7BF96`, ground `#B98E62`, wood `#7A5232`, gold lanterns `#B08A4E`, soft golden glow. Night or sad moments stay in the same family (dimmer, warmer, dusk amber `#C9925E` → `#8A6040`), never blue, green or purple. One muted accent at most (rose `#B4505E`). Scenes change by setting (room, garden, desert, house, hill, courtyard…), never by switching colour world. The dark text panel at the bottom stays.
+- **One palette for every scene of every reel — «وردي الغروب» (dusty rose dusk), chosen 3 Dec 2026; see `studio/reference_rose_sample.html`:** day/dusk sky `#D99AA0` → `#F7E4DA`, walls `#F2E0D6`/`#E2C6BA`, ground `#A86F7A`, wood `#7A5232`, gold lanterns/edges `#B08A4E` and `#E2C27A`, soft warm glow. Night or sad moments stay in the same family: plum sky `#3A2236` → `#7A4A5E`, walls `#E9D2C8`, ground `#5E3A4A`. Never blue, green or yellow-gold worlds. Scenes change by setting (room, garden, desert, house, hill, courtyard…), never by switching colour world. The dark text panel at the bottom stays.
 - **One scene per hemistich/sentence, and every key word gets its own visual event on its spoken word** (object appears, opens, lights, fades, moves). Nothing random; no frozen frame over ~0.8 s.
 - **No hearts, no ECG/pulse lines, no cross-like shapes** (no "+" from window bars, belts, lattices; only vertical slats). No music notes.
 - **Man:** faceless, long loose white thawb above the ankles, red-and-white shemagh (plain colour blocks, no grid pattern), long thick full beard, **no moustache**, broad shoulders, dignified; optional dark-brown bisht with thin gold edge for solemn scenes.
@@ -23,7 +23,7 @@ Start from `studio/reference_shawq.html` (renderer: `python3 studio/tools/render
 - Vary framing, positions, poses and camera (push-in, pull-back, pan) — never the same pose twice in a row.
 - **Opening:** frame 0 must be the strongest image of the reel (flash-forward ~1.45 s), then an arch-wipe into the story. **No hook text on the video at all** (owner, 3 Dec 2026: «بلاها، ما تحطه بالفيديوهات القادمة») — the hook goes only in the caption's first line.
 - Bottom text panel: Amiri 700, ivory, key words gold, bayt as two lines; poet's name small in Reem Kufi; `@kdl19l` at the bottom; a small gold title pill at the top (one word for the theme).
-- Check a preview sheet before the final render: frame 0 striking, every scene in the same golden palette, no overlap, figures correct, no forbidden shapes.
+- Check a preview sheet before the final render: frame 0 striking, every scene in the same rose palette, no overlap, figures correct, no forbidden shapes.
 
 ## Publish
 - Copy the final MP4 to the repo root as `<slug>.mp4`, commit, push (`git -c push.negotiate=true push`). Public URL: `https://raw.githubusercontent.com/kh0991062015-glitch/kdl19l-media/main/<slug>.mp4`.
