@@ -52,3 +52,12 @@ Transparent PNG cutouts in `studio/characters/` (originals in `characters/raw/`,
 - Every key word gets a 3D icon (Microsoft Fluent Emoji 3D, MIT, in `studio/icons/`, copy to /home/claude/icons) via fx `{"type":"icon","name":"moon","t":..,"x":..,"y":..,"s":240,"end"?,"anim":"sway|drift|shake|spin","grey"?,"name2"?,"swap"?}` — pops in on the spoken word beside the man (x≈800 when man at 330; x≈860/220 when man centred), never over the text (y>700) or the face.
 - The icon must SHOW THE MEANING of the word (دنيا→moneybag, عفو→dove, فرج→locked→unlocked, منازل→hut, خلاص→brokenchain, الدهر→clock…).
 - Never anything haram or off-brand: no hearts, no music/instruments, no wine/cups, no crosses or cross-like ribbons (no gift icon), no faces/emoji faces, no magic wand, no eye/evil-eye, no Iblis/devil depiction (for Iblis use fire or just dim), no women's bodies, nothing romantic between the man and woman.
+
+## v9 motion style — APPROVED by owner 4 Dec 2026 («تمام») — use for every reel from now on
+Generator example: `studio/configs/v9/*.json` (+ `.args` = clip cut). Engine files: index.html + mg.js + sym3.js + hero.js (build.py copies them).
+- One hero character track (`hero.poses`: [{t,n,x?,h?,walk?,move?,flip?}]) — centred, breathing, anticipation/overshoot on the word; poses change on words, never the same pose twice in a row; never change/appear on a word naming Iblis.
+- Symbols (`symbols`, `flat:1`): only the flat outlined family in sym3.js (cream/gold fill, one 4px dark-purple outline, round caps, strokes draw on). No emoji, no ready icons. Usually inside a cream card (r18, 4px outline), content swaps on related words; sky symbols (moonCloudFlat, sun, star, rainCloud) above him; lock on his chest; houses/headstone rise from the ground behind him. One symbol at a time.
+- Camera `cam`: push-in 1.2 on emotional words, pull-out 0.95 at every bayt, inOutCubic 0.8–1.2 s, constant drift, slow end pull-out.
+- `big`: strongest word of each bayt alone, 170 px at y=700, ~0.9 s.
+- Light: sky (night/dawn/dusk) by meaning, dim for sadness (1 s, never grey the man suddenly), rays ≤0.4 on longing/hope, dust always.
+- Bayt change = light wipe right→left 0.45 s; poses switch under it (bayt start + 0.22 s). No crossfades.

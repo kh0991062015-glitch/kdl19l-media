@@ -65,9 +65,9 @@ function drawFrame2(t){MAIN.setTransform(1,0,0,1,0,0);MAIN.filter='none';MAIN.gl
   BIGA=bigA(t);
   layer(sc=>drawSet(sc,t,true));drawSymbols2(t,'back');
   drawHero(t);layer(sc=>drawSceneChars(sc,t));
-  layer(sc=>drawSet(sc,t,false));drawSymbols2(t,'front');drawBig(t);
+  layer(sc=>drawSet(sc,t,false));drawSymbols2(t,'front');
   if(wu<1){const g=ctx.createLinearGradient(bx-170,0,bx+170,0);g.addColorStop(0,'rgba(255,236,214,0)');g.addColorStop(.3,'rgba(255,236,214,.9)');g.addColorStop(.7,'rgba(255,236,214,.9)');g.addColorStop(1,'rgba(255,236,214,0)');ctx.fillStyle=g;ctx.fillRect(bx-170,-300,340,H+600);}
-  ctx.restore();
+  ctx.restore();drawBig(t);
   // mask the stage under the caption band with a 30px soft edge
   const top=CFG.maskY||500;ctx.save();ctx.globalCompositeOperation='destination-out';const mg=ctx.createLinearGradient(0,top-90,0,top);mg.addColorStop(0,'rgba(0,0,0,1)');mg.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle='#000';ctx.fillRect(0,0,W,top-90);ctx.fillStyle=mg;ctx.fillRect(0,top-90,W,90);ctx.restore();
   ctx=MAIN;ctx.drawImage(SCV,0,0);verses(t);footer(t);}
