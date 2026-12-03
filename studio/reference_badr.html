@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Amiri;src:url(fonts/amiri-arabic-700-normal.woff2);font-weight:700}
+@font-face{font-family:Kufi;src:url(fonts/reem-kufi-arabic-500-normal.woff2);font-weight:500}
+html,body{margin:0;background:#000}canvas{display:block}
+</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// kdl19l house style: one wine-rose background, the owner's character pictures, a visual for every key word.
+const W=1080,H=1920,C=document.getElementById('c'),ctx=C.getContext('2d');
+const DUR=31.5, IVORY='#FFF3E6', PEACH='#F7C9A8', GOLD='#F3D49A';
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const ease=x=>{x=clamp(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const eo=x=>1-Math.pow(1-clamp(x),3);
+const outBack=x=>{x=clamp(x);const c1=1.5,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const at=(t,t0,d=.45)=>eo((t-t0)/d);
+const lerp=(a,b,u)=>a+(b-a)*u;
+
+// ---------- verified text (5 bayts) with word times ----------
+const BAYT=[
+ {s:0.0,  a:[['أستخبرُ',0.0],['البدرَ',0.46,1],['عنكم',0.90],['كلّما',1.30],['طلعا',1.88,1]],
+          b:[['وأسألُ',3.0],['البرقَ',4.12,1],['عنكم',4.54],['كلّما',4.94],['لمعا',5.56,1]]},
+ {s:6.84, a:[['أبيتُ',6.84],['والشوقُ',7.34,1],['يطويني',7.82,1],['وينشرُني',8.66,1]],
+          b:[['في',9.44],['راحتيهِ',9.62],['ولم',10.56],['أشكُ',11.22],['له',11.62],['وجعا',11.76,1]]},
+ {s:12.98,a:[['أحبابَ',12.98,1],['قلبي',13.40],['وإن',13.92],['طال',14.86,1],['المدى',15.12,1],['فلكم',15.64]],
+          b:[['قد',16.30],['قطّعَ',16.56,1],['الشوقُ',17.18],['قلبي',17.72],['بعدكم',18.34],['قِطَعا',18.98,1]]},
+ {s:19.76,a:[['فلو',19.76],['مننتم',20.22],['على',20.56],['طَرْفي',20.82],['برؤيتكم',21.36,1]],
+          b:[['لكان',22.60],['أحسنَ',23.12,1],['شيءٍ',23.62],['منكمُ',23.96],['وقعا',24.36,1]]},
+ {s:24.96,a:[['لا',24.96],['تحسبوا',25.64],['أنني',26.20],['بالغيرِ',26.60,1],['منشغلٌ',27.08]],
+          b:[['إنّ',27.68],['الفؤادَ',28.14,1],['لحبِّ',29.20],['الغيرِ',29.66],['ما',30.06],['وسِعا',30.34,1]]},
+];
+
+// ---------- assets ----------
+const NAMES=['man_stand','man_sit_sad','man_hand_chest','man_walk','man_greet','man_arms_crossed','man_head_down','woman_stand','woman_lantern','woman_walk','woman_back'];
+const IMG={};
+function loadAll(){return Promise.all(NAMES.map(n=>new Promise(r=>{const i=new Image();i.onload=()=>{IMG[n]=i;r()};i.src='chars/'+n+'.png';})));}
+// draw a character by its feet: x centre, y ground, h = height in px
+function chr(n,x,y,h,o={}){const im=IMG[n];if(!im)return;const s=h/im.height,w=im.width*s;
+  ctx.save();ctx.globalAlpha*=(o.a??1);
+  // soft shadow under the feet
+  ctx.fillStyle='rgba(30,8,20,.35)';ctx.beginPath();ctx.ellipse(x,y-4,w*.42,h*.025,0,0,Math.PI*2);ctx.fill();
+  ctx.translate(x,y);ctx.scale((o.flip?-1:1)*(o.sx??1),o.sy??1);if(o.rot)ctx.rotate(o.rot);
+  if(o.grey){ctx.filter=`grayscale(1) brightness(${o.grey})`;}
+  ctx.drawImage(im,-w/2,-h,w,h);ctx.restore();}
+
+// ---------- background (one colour for the whole reel) ----------
+function bg(t){const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#3E1830');g.addColorStop(.55,'#8E3F5A');g.addColorStop(1,'#5A2440');
+  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);glow(540,1000,950,'rgba(255,214,200,A)',.2);
+  // a few slow motes
+  for(let i=0;i<18;i++){const ph=(t*.03+i*.37)%1,x=(i*197)%W,y=1700-ph*1500;ctx.fillStyle=`rgba(255,230,215,${.25*Math.sin(ph*Math.PI)})`;ctx.beginPath();ctx.arc(x+Math.sin(t+i)*12,y,2.2,0,Math.PI*2);ctx.fill();}}
+function glow(x,y,r,col,a){const g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,col.replace('A',a));g.addColorStop(1,col.replace('A',0));ctx.fillStyle=g;ctx.fillRect(x-r,y-r,2*r,2*r);}
+function moon(x,y,r,a=1){glow(x,y,r*3.4,'rgba(255,238,205,A)',.35*a);ctx.save();ctx.globalAlpha=a;ctx.fillStyle='#FFF1D6';ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();
+  const g2=ctx.createRadialGradient(x-r*.35,y-r*.35,r*.1,x,y,r);g2.addColorStop(0,'rgba(255,255,255,.0)');g2.addColorStop(1,'rgba(220,190,160,.35)');ctx.fillStyle=g2;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();ctx.restore();}
+function bolt(x,y,len,a){if(a<=0)return;ctx.save();ctx.globalAlpha=a;ctx.strokeStyle='#FFFBEA';ctx.lineWidth=7;ctx.lineJoin='round';ctx.shadowColor='rgba(255,250,220,1)';ctx.shadowBlur=40;
+  const p=[[0,0],[-40,len*.25],[18,len*.32],[-30,len*.6],[24,len*.66],[-10,len]];ctx.beginPath();p.forEach((q,i)=>i?ctx.lineTo(x+q[0],y+q[1]):ctx.moveTo(x+q[0],y+q[1]));ctx.stroke();ctx.restore();}
+function stars(n,a,t){for(let i=0;i<n;i++){const x=(i*233)%W,y=200+(i*157)%700,tw=.5+.5*Math.sin(t*2.2+i);ctx.fillStyle=`rgba(255,245,230,${a*tw})`;ctx.beginPath();ctx.arc(x,y,2.4,0,Math.PI*2);ctx.fill();}}
+
+// ---------- text: bayt at the top, word by word ----------
+function lay(ws,size){ctx.font=`700 ${size}px Amiri`;const sp=size*.26,wd=ws.map(w=>ctx.measureText(w[0]).width),tot=wd.reduce((a,b)=>a+b,0)+sp*(ws.length-1);
+  let x=540+tot/2;const pos=[];wd.forEach((w,i)=>{pos.push(x-w/2);x-=w+sp;});return{pos,tot};}
+function line(ws,y,t,size,fade){let L=lay(ws,size);if(L.tot>W-120){size*=(W-120)/L.tot;L=lay(ws,size);}
+  ctx.textAlign='center';ctx.direction='rtl';
+  ws.forEach((w,i)=>{const k=clamp((t-w[1]+.05)/.3);if(k<=0)return;ctx.save();ctx.globalAlpha=eo(k)*fade;ctx.font=`700 ${size}px Amiri`;
+    ctx.shadowColor='rgba(20,4,12,.75)';ctx.shadowBlur=16;ctx.shadowOffsetY=5;
+    if(w[2]){ctx.fillStyle=PEACH;const sc=1+.18*(1-outBack(k));ctx.translate(L.pos[i],y-(1-eo(k))*22);ctx.scale(sc,sc);ctx.fillText(w[0],0,0);}
+    else{ctx.fillStyle=IVORY;ctx.fillText(w[0],L.pos[i],y-(1-eo(k))*22);}ctx.restore();});}
+function verses(t){let bi=0;BAYT.forEach((b,i)=>{if(t>=b.s)bi=i;});const b=BAYT[bi],nb=BAYT[bi+1];const f=nb?1-clamp((t-(nb.s-.2))/.2):1;
+  line(b.a,300,t,88,f);line(b.b,425,t,88,f);
+  ctx.save();ctx.globalAlpha=.5*f;ctx.strokeStyle=PEACH;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(400,352);ctx.lineTo(680,352);ctx.stroke();ctx.restore();}
+function handle(){ctx.save();ctx.globalAlpha=.55;ctx.fillStyle=IVORY;ctx.textAlign='center';ctx.font='500 32px sans-serif';ctx.fillText('@kdl19l',540,1868);ctx.restore();}
+
+// ---------- scenes: one per bayt, every key word acts ----------
+// 1 «أستخبر البدر… وأسأل البرق»: the moon rises (frame 0 already moving); lightning on «البرق» and «لمعا»
+function s1(t){const rise=eo(t/2.3);moon(800,lerp(1250,640,rise),lerp(60,92,at(t,.46,.5)));
+  const f1=clamp(1-Math.abs(t-4.2)/.18),f2=clamp(1-Math.abs(t-5.6)/.16);
+  if(f1+f2>0){ctx.fillStyle=`rgba(255,250,235,${.18*(f1+f2)})`;ctx.fillRect(0,0,W,H);}bolt(640,470,300,f1);bolt(960,500,260,f2);
+  const sway=Math.sin(t*1.3)*.01;chr('man_stand',380,1800,1180+12*Math.sin(t*1.2),{rot:sway});}
+// 2 «أبيت والشوق يطويني وينشرني… ولم أشكُ له وجعا»: night stars; he is folded (squashed) on «يطويني» and spread on «ينشرني»; on «لم أشكُ» he lays his hand on his chest
+function s2(t){stars(26,at(t,6.84,.6),t);moon(870,560,48,.6);
+  const fold=at(t,7.82,.35)*(1-at(t,8.66,.35)),spread=at(t,8.66,.3)*(1-at(t,9.3,.5));
+  if(t<11.2){chr('man_sit_sad',540,1810,880,{sx:1+.1*spread-.06*fold,sy:1-.22*fold+.08*spread});}
+  else{const k=at(t,11.2,.4);chr('man_hand_chest',540,1810,lerp(1000,1150,k),{a:k});glow(520,1810-1150*.7,140,'rgba(255,210,180,A)',.35*k*(1-at(t,12.4,.6)));}}
+// 3 «أحباب قلبي وإن طال المدى… قد قطّع الشوق قلبي بعدكم قطعا»: she appears far on the right; the distance grows; a glowing thread between them breaks into pieces
+function s3(t){const far=at(t,14.86,1.1);
+  const wx=lerp(790,900,far),wh=lerp(760,520,far),mx=lerp(260,220,far);
+  chr('woman_stand',wx,lerp(1760,1640,far),wh,{a:at(t,12.98,.5)});
+  chr('man_walk',mx,1810,1050);
+  // the road stretching between them on «طال المدى»
+  ctx.save();ctx.globalAlpha=.55*at(t,14.86,.6);ctx.strokeStyle=PEACH;ctx.lineWidth=4;ctx.setLineDash([18,16]);ctx.beginPath();ctx.moveTo(mx+120,1815);ctx.lineTo(wx-60,lerp(1765,1645,far));ctx.stroke();ctx.restore();
+  // thread of light that breaks on «قطّع» and falls in pieces on «قطعا»
+  const x0=mx+60,y0=1100,x1=wx-30,y1=lerp(1350,1300,far),br=t>=16.56;
+  const N=7;for(let i=0;i<N;i++){const u0=i/N,u1=(i+1)/N,fall=br?Math.max(0,t-16.56-i*.05):0,dy=fall*fall*260,rot=(i%2?1:-1)*fall*.8;
+    const ax=lerp(x0,x1,u0),ay=lerp(y0,y1,u0)-Math.sin(u0*Math.PI)*90,bx=lerp(x0,x1,u1),by=lerp(y0,y1,u1)-Math.sin(u1*Math.PI)*90;
+    const a=at(t,13.4,.5)*(br?clamp(1-(t-18.98)/1):1);if(a<=0)continue;
+    ctx.save();ctx.globalAlpha=a;ctx.translate((ax+bx)/2,(ay+by)/2+dy);ctx.rotate(rot);ctx.strokeStyle='#FFE6C8';ctx.shadowColor='rgba(255,220,190,.95)';ctx.shadowBlur=22;ctx.lineWidth=5;
+    ctx.beginPath();ctx.moveTo((ax-bx)/2+(br?3:0),(ay-by)/2);ctx.lineTo((bx-ax)/2-(br?3:0),(by-ay)/2);ctx.stroke();ctx.restore();}}
+// 4 «فلو مننتم على طرفي برؤيتكم… لكان أحسن شيء منكم وقعا»: she comes with a lantern (seen); he greets from a respectful distance; blossoms open and drift down
+function s4(t){const see=at(t,21.36,.6);glow(820,1200,420,'rgba(255,205,140,A)',.45*see);
+  chr('woman_lantern',lerp(1000,820,see),1790,880,{a:see});
+  chr(t<22.6?'man_stand':'man_greet',250,1810,1120,{a:1});
+  const b=at(t,23.12,.6);if(b>0){for(let i=0;i<14;i++){const ph=Math.max(0,t-24.36),x=540+Math.cos(i*2.4)*260*b,y=900+Math.sin(i*1.7)*200*b+ph*ph*120+i*4;
+    ctx.save();ctx.globalAlpha=b*clamp(1-(t-25.6)/.8);ctx.translate(x,y);ctx.rotate(t*1.5+i);ctx.fillStyle=i%3?'#F7C9A8':'#FFF1E2';
+    for(let p=0;p<5;p++){ctx.rotate(Math.PI*2/5);ctx.beginPath();ctx.ellipse(0,-11,7,11,0,0,Math.PI*2);ctx.fill();}ctx.fillStyle='#F3D49A';ctx.beginPath();ctx.arc(0,0,5,0,Math.PI*2);ctx.fill();ctx.restore();}}}
+// 5 «لا تحسبوا أنني بالغير منشغل… إن الفؤاد لحب الغير ما وسعا»: grey passers-by drift past, he stays still; his chest holds one warm light and grey motes bounce away
+function s5(t){const g=at(t,26.6,.5);
+  for(let i=0;i<2;i++){const px=lerp(1200,-150,clamp((t-26.6-i*.5)/2.6));chr('woman_walk',px,1700-i*30,620,{a:.45*g,grey:.7,flip:true});}
+  const hc=t>=28.14;chr(hc?'man_hand_chest':'man_arms_crossed',520,1810,1150,{a:1});
+  if(hc){const k=at(t,28.14,.5),cx=500,cy=1810-1150*.7;glow(cx,cy,190,'rgba(255,214,170,A)',.55*k);
+    for(let i=0;i<10;i++){const a0=i/10*Math.PI*2,bt=clamp((t-30.06-i*.03)/.8),r=lerp(420,170,clamp((t-29.2)/0.9))+bt*bt*500;
+      ctx.fillStyle=`rgba(200,190,200,${.6*clamp((t-29.2)/.3)*(1-bt)})`;ctx.beginPath();ctx.arc(cx+Math.cos(a0)*r,cy+Math.sin(a0)*r,7,0,Math.PI*2);ctx.fill();}}}
+
+const SC=[[0,s1],[6.84,s2],[12.98,s3],[19.76,s4],[24.96,s5]];
+function drawFrame(t){ctx.setTransform(1,0,0,1,0,0);ctx.filter='none';ctx.globalAlpha=1;bg(t);
+  let i=0;SC.forEach((s,k)=>{if(t>=s[0])i=k;});const st=SC[i][0],tr=clamp((t-st)/.35);
+  if(i>0&&tr<1){ctx.save();ctx.globalAlpha=1-tr;ctx.translate(-80*tr,0);SC[i-1][1](t);ctx.restore();ctx.save();ctx.globalAlpha=tr;ctx.translate(80*(1-tr),0);SC[i][1](t);ctx.restore();}
+  else SC[i][1](t);
+  verses(t);handle();
+  const ef=clamp((t-(DUR-.3))/.3);if(ef>0){ctx.fillStyle=`rgba(0,0,0,${ef*.5})`;ctx.fillRect(0,0,W,H);}}
+window.drawFrame=drawFrame;window.DUR=DUR;
+window.ready=Promise.all([document.fonts.load('700 90px Amiri'),document.fonts.load('500 40px Kufi'),loadAll()]).then(()=>{drawFrame(.5);return true});
+</script></body></html>

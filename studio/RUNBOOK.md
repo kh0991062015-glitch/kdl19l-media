@@ -3,7 +3,7 @@
 Instagram account **kdl19l**: halal love and longing (classical Arabic love/longing poetry, nasheeds with no instruments, love between spouses, longing for Allah and for loved ones). It must look and feel completely different from the owner's other account "athar" (Companion stories). Reply to the owner in short Levantine Arabic.
 
 ## Source clips
-- Only clips the owner sent. They wait in `inbox/` (oldest file first). Never download or invent source audio.
+- Only clips the owner sent. They wait in `inbox/`; follow the order and skip list in `studio/TRIAGE.md`. Never download or invent source audio.
 - After a clip is used, move it to `done/` with the date prefix `YYYY-MM-DD_slug_source.ext`.
 - If `inbox/` is empty: make nothing; send the owner one line asking for more clips.
 
@@ -14,7 +14,7 @@ Instagram account **kdl19l**: halal love and longing (classical Arabic love/long
 - Transcribe with faster-whisper (`small`, word timestamps; pass a numpy array, not a path). Fix the words against the real text found by web search; poems: find the poet and show his name. Never change, drop or reorder the Arabic text. Never reproduce a modern copyrighted poem's full text on screen if the poet is modern; classical poetry (pre-1929) is fine.
 
 ## Design: the house style (owner's choice, 3 Dec 2026 — modelled on the reels he sent from @3nvus)
-Reference implementation: `studio/reference_style_sticker.html` (background `bg()`, `sticker()` outline helper, `txt()`), the man in `studio/man3.js` (picture: `studio/man_reference.jpg`). Renderer: `python3 studio/tools/render.py <dir> preview t1 t2 ...` and `... video out.mp4 30` (the dir must hold `index.html` and `fonts/`).
+Reference implementation (USE THIS ONE): `studio/reference_badr.html` — the first reel built with the owner's character pictures (copy `studio/characters/*.png` to `chars/` next to it). Older code-drawn sample: `studio/reference_style_sticker.html` (background `bg()`, `sticker()` outline helper, `txt()`), the man in `studio/man3.js` (picture: `studio/man_reference.jpg`). Renderer: `python3 studio/tools/render.py <dir> preview t1 t2 ...` and `... video out.mp4 30` (the dir must hold `index.html` and `fonts/`).
 - **One background colour for the whole reel, every reel:** the same vertical wine-rose gradient `#3E1830` → `#8E3F5A` → `#5A2440` with a soft light in the middle. No rooms, houses, skies or landscapes; no scene sets at all.
 - **Big illustrated characters with a dark sticker outline** (`sticker()`), close framing, sometimes partly off-frame, entering/leaving with slides, scale-ins and small gestures; vary position, size and pose every beat.
 - **The man (exactly as `man3.js`):** young, dark curly hair, no headwear, faceless (plain skin face), **short neatly trimmed full beard with moustache** (owner, 3 Dec 2026 20:28 — replaces the earlier long-beard/no-moustache rule), white thawb with stand collar, buttoned placket, chest pocket and cuffs, long to the shoes, brown leather shoes, head in three-quarter view with the chin slightly up (owner: «مثل الصورة تماماً»; picture of the target look on the left of `studio/man_reference.jpg`).
@@ -31,7 +31,7 @@ Transparent PNG cutouts in `studio/characters/` (originals in `characters/raw/`,
 
 ## Publish
 - Copy the final MP4 to the repo root as `<slug>.mp4`, commit, push (`git -c push.negotiate=true push`). Public URL: `https://raw.githubusercontent.com/kh0991062015-glitch/kdl19l-media/main/<slug>.mp4`.
-- Buffer (organization `6b1189822720b17dff17157e`, Instagram channel `6b1189b98541f09ecb31572f`): `create_post`, schedulingType automatic, mode customScheduled, `dueAt` = the same day 20:00 Europe/Berlin (if already passed, the next day 20:00), Instagram metadata `{type:"reel", shouldShareToFeed:true}`, video `thumbnailOffset` = a hook frame in ms. One reel per day; never two on the same day. Free plan: max 10 queued posts.
+- Buffer (organization `6b1189822720b17dff17157e`, Instagram channel `6b1189b98541f09ecb31572f`): `create_post`, schedulingType automatic, mode customScheduled, `dueAt` = 20:00 Europe/Berlin on the first day from today that has no kdl19l reel yet (check `list_posts`), Instagram metadata `{type:"reel", shouldShareToFeed:true}`, video `thumbnailOffset` = a hook frame in ms. One reel per day; never two on the same day. Free plan: max 10 queued posts.
 - Caption: line 1 = the hook; then the key verse in «…» and the poet; one short question or "منشن…" line; 4–6 Arabic hashtags.
 - Log the reel in `studio/LOG.md` (date, slug, source, poet, hook, Buffer post id).
 - Tell the owner in 2–3 lines: what was made, when it posts; after it posts, send the Instagram link.
