@@ -12,12 +12,12 @@ Take clips in this order; SKIP the ones marked skip (move them to `done/` with `
 | clip07 | al-Mutanabbi «أرقٌ على أرق» | use |
 | clip08 | consolation «إذا اشتملت على اليأس القلوب» | use |
 | clip09 | elegy «سأبكيك ما فاضت دموعي» | use |
-| clip10 | modern joke verses against marriage | skip (off-tone) |
-| clip11 | Abu Nuwas, flirting/kissing a girl | skip (not halal love) |
-| clip12 | modern copyrighted flirt poem «لأنك من كل الجميلات أجمل» | skip |
+| clip10 | modern joke verses against marriage | use (owner asked, 3 Dec): light, playful tone |
+| clip11 | Abu Nuwas, a Mosuli girl's lisp | use (owner asked): never show touching or a kiss; man and woman apart, symbols only (speech ripples, letters «ر/غ») |
+| clip12 | modern poem «لأنك من كل الجميلات أجمل» (modern, copyrighted) | use (owner asked) WITHOUT writing the poem on screen: visuals only + one short title word |
 | clip13 | «رأيت الهلال ووجه الحبيب» (+ modern intro line) | use classical lines only |
 | clip14 | speaker talk + «أساء فزادته الإساءة حظوة» | use |
-| clip15 | story of a man killing his wife from jealousy | skip (violence) |
+| clip15 | story of a man killing his wife from jealousy | skip — not illustrated (violence against a wife); owner informed |
 | clip16 | «ومن تكن العلياء همة نفسه» | use |
 | clip17 | «أعيرتني بالنقص» | use |
 
