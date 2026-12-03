@@ -11,6 +11,8 @@ if len(sys.argv) > 6 and sys.argv[5] == '--preview':
 d = f"/home/claude/reels/{slug}"
 os.makedirs(d, exist_ok=True)
 shutil.copy("/home/claude/engine/index.html", f"{d}/index.html")
+shutil.copy("/home/claude/engine/mg.js", f"{d}/mg.js")
+shutil.copy("/home/claude/engine/hero.js", f"{d}/hero.js")
 if not os.path.exists(f"{d}/fonts"):
     shutil.copytree("/home/claude/kdl/fonts", f"{d}/fonts")
 if not os.path.exists(f"{d}/chars"):
