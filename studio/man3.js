@@ -3,15 +3,15 @@
 function man3(x,y,s,o={}){
   const pose=o.pose||'stand',look=o.look||0; // look: head tilt (radians, + = up/right)
   const robe='#F6F2EA',shade='#DED7CA',line='#8F877A',skin='#D6AE86',skinS='#C0966E',hair='#2E211A',hairL='#4A3628',beard='#24180F',shoe='#6A4329';
-  ctx.save();ctx.translate(x,y);ctx.scale(s,s);
+  ctx.save();ctx.translate(x,y);ctx.scale(s*0.84,s*1.0);
   // shoes + a little ankle (thawb above the ankles)
-  ctx.fillStyle=skinS;ctx.fillRect(-40,-50,20,30);ctx.fillRect(20,-50,20,30);
+  
   ctx.fillStyle=shoe;for(const sx of [-34,34]){ctx.beginPath();ctx.moveTo(sx-26,-4);ctx.quadraticCurveTo(sx-24,-30,sx,-30);ctx.quadraticCurveTo(sx+30,-28,sx+34,-6);ctx.quadraticCurveTo(sx,4,sx-26,-4);ctx.fill();}
   ctx.fillStyle='rgba(255,255,255,.12)';for(const sx of [-34,34]){ctx.beginPath();ctx.ellipse(sx+6,-22,10,4,0,0,Math.PI*2);ctx.fill();}
   // thawb body
-  ctx.fillStyle=robe;ctx.beginPath();ctx.moveTo(-30,-438);ctx.quadraticCurveTo(-74,-432,-80,-404);ctx.quadraticCurveTo(-78,-250,-90,-48);
-  ctx.quadraticCurveTo(0,-40,90,-48);ctx.quadraticCurveTo(78,-250,80,-404);ctx.quadraticCurveTo(74,-432,30,-438);ctx.closePath();ctx.fill();
-  ctx.fillStyle=shade;ctx.beginPath();ctx.moveTo(46,-430);ctx.quadraticCurveTo(76,-428,80,-404);ctx.quadraticCurveTo(78,-250,90,-48);ctx.lineTo(60,-46);ctx.quadraticCurveTo(58,-260,46,-430);ctx.fill();
+  ctx.fillStyle=robe;ctx.beginPath();ctx.moveTo(-30,-438);ctx.quadraticCurveTo(-74,-432,-80,-404);ctx.quadraticCurveTo(-78,-250,-96,-22);
+  ctx.quadraticCurveTo(0,-14,96,-22);ctx.quadraticCurveTo(78,-250,80,-404);ctx.quadraticCurveTo(74,-432,30,-438);ctx.closePath();ctx.fill();
+  ctx.fillStyle=shade;ctx.beginPath();ctx.moveTo(46,-430);ctx.quadraticCurveTo(76,-428,80,-404);ctx.quadraticCurveTo(78,-250,96,-22);ctx.lineTo(60,-20);ctx.quadraticCurveTo(58,-260,46,-430);ctx.fill();
   ctx.strokeStyle='rgba(143,135,122,.45)';ctx.lineWidth=2.4;ctx.beginPath();
   ctx.moveTo(-36,-300);ctx.quadraticCurveTo(-42,-170,-50,-52);ctx.moveTo(-8,-250);ctx.quadraticCurveTo(-10,-150,-14,-48);ctx.moveTo(30,-280);ctx.quadraticCurveTo(36,-160,40,-48);ctx.stroke();
   // placket band (narrow, pointed at the bottom) with 4 buttons
@@ -31,29 +31,21 @@ function man3(x,y,s,o={}){
   // neck + stand collar
   ctx.fillStyle=skinS;ctx.fillRect(-15,-462,30,32);
   ctx.fillStyle=robe;ctx.strokeStyle=line;ctx.lineWidth=2.4;ctx.beginPath();ctx.moveTo(-30,-440);ctx.quadraticCurveTo(0,-452,30,-440);ctx.lineTo(28,-426);ctx.quadraticCurveTo(0,-436,-28,-426);ctx.closePath();ctx.fill();ctx.stroke();
-  // head (tilt), faceless
-  ctx.save();ctx.translate(0,-470);ctx.rotate(look);ctx.translate(0,470);
-  ctx.fillStyle=skin;ctx.beginPath();ctx.ellipse(-37,-500,8,12,0,0,Math.PI*2);ctx.ellipse(37,-500,8,12,0,0,Math.PI*2);ctx.fill();
-  ctx.beginPath();ctx.ellipse(0,-502,36,47,0,0,Math.PI*2);ctx.fill();
-  ctx.fillStyle=skinS;ctx.globalAlpha=.3;ctx.beginPath();ctx.ellipse(13,-502,22,45,0,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1;
-  // short, neatly trimmed full beard along the jaw and chin, joined to a moustache (owner's reference, 3 Dec 2026)
-  {ctx.fillStyle=beard;
-   ctx.beginPath();ctx.moveTo(-35,-516);
-   ctx.quadraticCurveTo(-38,-488,-30,-470);                // sideburn into the jaw
-   ctx.quadraticCurveTo(-18,-448,0,-444);                  // chin (short)
-   ctx.quadraticCurveTo(18,-448,30,-470);
-   ctx.quadraticCurveTo(38,-488,35,-516);
-   ctx.lineTo(31,-516);ctx.quadraticCurveTo(33,-492,24,-478); // inner edge (cheeks stay bare)
-   ctx.quadraticCurveTo(12,-470,0,-469);ctx.quadraticCurveTo(-12,-470,-24,-478);
-   ctx.quadraticCurveTo(-33,-492,-31,-516);ctx.closePath();ctx.fill();
-   // moustache
-   ctx.beginPath();ctx.moveTo(-20,-479);ctx.quadraticCurveTo(-10,-487,0,-484);ctx.quadraticCurveTo(10,-487,20,-479);ctx.lineTo(25,-468);ctx.lineTo(20,-468);ctx.quadraticCurveTo(15,-476,10,-477);ctx.quadraticCurveTo(0,-478,-10,-477);ctx.quadraticCurveTo(-15,-476,-20,-468);ctx.lineTo(-25,-468);ctx.closePath();ctx.fill();
-   // soft texture
-   ctx.strokeStyle='rgba(255,235,215,.10)';ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(-22,-464);ctx.quadraticCurveTo(-12,-452,0,-450);ctx.moveTo(22,-464);ctx.quadraticCurveTo(12,-452,0,-450);ctx.stroke();}
-  // curly hair on top
-  ctx.fillStyle=hair;ctx.beginPath();ctx.moveTo(-38,-512);ctx.quadraticCurveTo(-44,-548,-20,-556);ctx.quadraticCurveTo(0,-566,22,-556);ctx.quadraticCurveTo(44,-548,38,-512);ctx.quadraticCurveTo(30,-532,0,-534);ctx.quadraticCurveTo(-30,-532,-38,-512);ctx.fill();
-  for(const [cx,cy,r] of [[-34,-540,13],[-20,-556,14],[-2,-562,15],[16,-558,14],[32,-544,13],[40,-526,10],[-42,-522,10],[-10,-548,11],[10,-548,11]]){ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.fill();}
-  ctx.strokeStyle=hairL;ctx.lineWidth=2.2;for(const [cx,cy] of [[-24,-556],[0,-562],[22,-552],[-38,-534],[36,-536]]){ctx.beginPath();ctx.arc(cx,cy,6,0.3,2.6);ctx.stroke();}
+  // head: three-quarter turn to the right, chin slightly up (as in the picture), faceless
+  ctx.save();ctx.translate(0,-452);ctx.rotate(-0.10+look);ctx.scale(1.16,1.16);ctx.translate(8,452);
+  ctx.fillStyle=skin;ctx.beginPath();ctx.ellipse(-33,-500,8,13,0.1,0,Math.PI*2);ctx.fill();          // one ear (viewer's left)
+  ctx.beginPath();ctx.ellipse(2,-503,35,46,0.06,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle=skinS;ctx.globalAlpha=.32;ctx.beginPath();ctx.ellipse(-16,-503,18,42,0.06,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1;
+  // short trimmed beard + moustache, following the turn
+  ctx.fillStyle=beard;ctx.beginPath();ctx.moveTo(-27,-512);ctx.quadraticCurveTo(-30,-484,-18,-466);ctx.quadraticCurveTo(-2,-446,16,-450);
+  ctx.quadraticCurveTo(32,-458,37,-480);ctx.quadraticCurveTo(38,-492,36,-500);ctx.lineTo(32,-498);ctx.quadraticCurveTo(30,-480,22,-474);
+  ctx.quadraticCurveTo(10,-468,-2,-470);ctx.quadraticCurveTo(-14,-474,-20,-488);ctx.quadraticCurveTo(-23,-500,-23,-512);ctx.closePath();ctx.fill();
+  ctx.beginPath();ctx.moveTo(-6,-480);ctx.quadraticCurveTo(6,-489,20,-484);ctx.quadraticCurveTo(30,-482,33,-476);ctx.lineTo(30,-468);ctx.quadraticCurveTo(24,-476,16,-477);ctx.quadraticCurveTo(4,-478,-4,-473);ctx.lineTo(-8,-470);ctx.closePath();ctx.fill();
+  // voluminous dark curly hair, swept back
+  ctx.fillStyle=hair;ctx.beginPath();ctx.moveTo(-36,-506);ctx.quadraticCurveTo(-48,-544,-16,-552);ctx.quadraticCurveTo(10,-560,30,-548);ctx.quadraticCurveTo(44,-542,36,-520);
+  ctx.quadraticCurveTo(24,-534,4,-536);ctx.quadraticCurveTo(-20,-534,-28,-512);ctx.closePath();ctx.fill();
+  for(const [cx,cy,r] of [[-44,-522,12],[-42,-540,12],[-30,-552,12],[-14,-558,12],[2,-559,12],[18,-555,11],[30,-546,10],[37,-532,8],[-50,-506,9],[-40,-500,8],[-24,-546,9]]){ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.fill();}
+  ctx.strokeStyle=hairL;ctx.lineWidth=2.2;for(const [cx,cy] of [[-30,-550],[-10,-558],[12,-554],[-44,-530],[28,-542]]){ctx.beginPath();ctx.arc(cx,cy,6,0.3,2.6);ctx.stroke();}
   ctx.restore();
   ctx.restore();
 }
