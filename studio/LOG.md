@@ -13,4 +13,5 @@
 | 2026-12-11 | rithaa | owner clip09 | (not shown) | كأنه ما مات أحد غيرك… | 6b11dd4bb1cc518ea181b85c |
 | 2026-12-12 | ulya | owner clip16 | أبو فراس الحمداني | لو تعرف شو اللي بينفعك… | 6b11dd4e30f847d3b8af610e |
 | 2026-12-13 | naqs | owner clip17 | (not shown) | عيّرك بنقصك؟ ومين الكامل؟ | 6b11dd51002cc6624da54632 |
+| 2026-12-14 | safar9 | owner clip25 | (not shown) | سفري بعيد… وزادي ما بيكفّي | 6b1289fe44355982207eb754 |
 - 4 Dec 2026: all Dec 5–13 posts now use the v9 files (<slug>9.mp4).
