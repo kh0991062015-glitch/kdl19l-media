@@ -67,7 +67,7 @@ Object.assign(SH,{
  rainCloud(t,sy,p,s){ctx.save();const stop=sy.stop!=null?clamp((t-sy.stop)/.5):0;for(let i=0;i<7;i++){const ph=((t*1.6+i*.37)%1);const x=-130*s+i*43*s,y=60*s+ph*170*s;const a=(1-stop)*clamp((t-sy.t-.4)/.3)*(1-ph);if(a>0){ctx.save();ctx.globalAlpha*=a;DS(()=>{ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-8*s,y+34*s);},40,1);ctx.restore();}}ctx.restore();SH.cloud(t,sy,p,s);},
  coins(t,sy,p,s){ctx.save();ctx.scale(s,s);for(let i=0;i<4;i++){const y=60-i*34,dy=-(1-spring(clamp((t-sy.t-i*.1)/.6)))*160;DS(()=>{ctx.beginPath();ctx.ellipse(i%2?8:-6,y+dy,82,26,0,0,Math.PI*2);},360,p(i,.25),GD);}
   DS(()=>{ctx.beginPath();ctx.ellipse(6,-62,50,14,0,0,Math.PI*2);},200,p(4,.2));ctx.restore();},
- bird(t,sy,p,s){ctx.save();ctx.scale(s*(sy.flipX?-1:1),s);const fl=Math.sin(t*(sy.flap?14:3))*(sy.flap?.5:.15);const fill=sy.dark?'#7B6377':CR;
+ bird(t,sy,p,s){ctx.save();ctx.scale(s*(sy.flipX?-1:1),s);const fl=Math.sin(t*(sy.flap?14:3))*(sy.flap?.5:.15);const fill=sy.dark?'#7B6377':GD;
   DS(()=>{ctx.beginPath();ctx.moveTo(-110,10);ctx.quadraticCurveTo(-40,-50,40,-20);ctx.quadraticCurveTo(80,-40,108,-30);ctx.lineTo(96,-12);ctx.quadraticCurveTo(70,40,-20,40);ctx.quadraticCurveTo(-70,40,-110,10);ctx.closePath();},520,p(0,.35),fill);
   ctx.save();ctx.translate(-10,-10);ctx.rotate(-fl);DS(()=>{ctx.beginPath();ctx.moveTo(0,0);ctx.quadraticCurveTo(-30,-110,40,-130);ctx.quadraticCurveTo(40,-50,30,0);ctx.closePath();},360,p(1,.3),fill);ctx.restore();
   DS(()=>{ctx.beginPath();ctx.arc(72,-24,5,0,Math.PI*2);},30,p(2,.1),LN);ctx.restore();},

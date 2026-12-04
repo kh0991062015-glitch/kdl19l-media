@@ -33,12 +33,16 @@ for b in cfg["bayts"]:
 dur = round(cut + 0.45, 2)
 cfg["dur"] = dur
 json.dump(cfg, open(f"{d}/config.json", "w"), ensure_ascii=False)
-voc = f"/home/claude/triage/sep/htdemucs/{clip}/vocals.wav"
+import glob as _g
+_src = (_g.glob(f"/home/claude/kdl19l-media/inbox/{clip}.*") + _g.glob(f"/home/claude/kdl19l-media/done/{clip}.*"))
+voc = _src[0] if _src else f"/home/claude/triage/{clip}.wav"
+if os.environ.get("KDL_VOCALS") == "1":
+    voc = f"/home/claude/triage/sep/htdemucs/{clip}/vocals.wav"
 if not os.path.exists(voc):
     src = f"/home/claude/triage/{clip}.wav"
     subprocess.run(["python3", "-m", "demucs", "--two-stems=vocals", "-n", "htdemucs", "-o", "/home/claude/triage/sep", src], check=True, capture_output=True)
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", voc, "-af",
-                f"atrim=0:{cut},afade=t=in:d=0.04,afade=t=out:st={cut-0.15}:d=0.15,highpass=f=70,loudnorm=I=-16:TP=-1.5:LRA=11,apad=whole_dur={dur}",
+                f"atrim=0:{cut},afade=t=in:d=0.04,afade=t=out:st={cut-0.15}:d=0.15,highpass=f=70,loudnorm=I=-15:TP=-1.5:LRA=11,apad=whole_dur={dur}",
                 "-ar", "48000", "-ac", "2", f"{d}/audio.wav"], check=True)
 R = "/home/claude/kdl_tools/render.py"
 if prev:
