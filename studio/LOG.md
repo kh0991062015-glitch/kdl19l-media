@@ -14,4 +14,10 @@
 | 2026-12-12 | ulya | owner clip16 | أبو فراس الحمداني | لو تعرف شو اللي بينفعك… | 6b11dd4e30f847d3b8af610e |
 | 2026-12-13 | naqs | owner clip17 | (not shown) | عيّرك بنقصك؟ ومين الكامل؟ | 6b11dd51002cc6624da54632 |
 | 2026-12-14 | safar9 | owner clip25 | (not shown) | سفري بعيد… وزادي ما بيكفّي | 6b1289fe44355982207eb754 |
+| 2026-12-15 | azeez9 | owner clip49 | (not shown) | بعيد عن عيني… بس ساكن روحي | 6b1a731865cd15da0355781a |
+| 2026-12-16 | ilahi9 | owner clip43 | (not shown) | ما إلي حيلة… إلا رجائي فيك يا رب | 6b1a7327ededef7c06f0a27c |
+| 2026-12-17 | araqa9 | owner clip28 | (not shown) | نام اللي سهّرني… وأنا لسا صاحي | 6b1a732865cd15da035579a0 |
+| 2026-12-18 | ghamm9 | owner clip41 | (not shown) | الضيق اللي فيك… آخره روح وريحان | 6b1a73295249862a5494800a |
+| 2026-12-19 | layali9 | owner clip37 | مجنون ليلى | صرت أعدّ الليالي… وأنا اللي ما كنت أعدّها | 6b1a732aededef7c06f0a5a4 |
+| 2026-12-20 | dakir9 | owner clip22 | (not shown) | الملكين ما نسيوا… وإنت ناسي | 6b1a732a1c984e8abe18fd7a |
 - 4 Dec 2026: all Dec 5–13 posts now use the v9 files (<slug>9.mp4).
