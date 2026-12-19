@@ -22,4 +22,5 @@
 | 2026-12-20 | dakir9 | owner clip22 | (not shown) | الملكين ما نسيوا… وإنت ناسي | 6b1a732a1c984e8abe18fd7a |
 | 2026-12-17 | nuniya9 | owner clip45 | ابن زيدون | كنا ما نخاف الفراق… وصرنا ما نرجو اللقاء | sent to owner (he publishes) |
 | 2026-12-18 | fitan9 | owner clip18 | الإمام الشافعي | عرفوا إنها مش وطن… فعملوها بحر وركبوا السفن | sent to owner (he publishes) |
+| 2026-12-19 | sariya9 | owner clip39 | (not shown) | في شي بيوصل للسما بلا جواز سفر… الدعاء | sent to owner (he publishes) |
 - 4 Dec 2026: all Dec 5–13 posts now use the v9 files (<slug>9.mp4).
