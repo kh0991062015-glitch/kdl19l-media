@@ -26,4 +26,5 @@
 | 2026-12-20 | salib9 | owner clip42 | (not shown) | ليت الفراق… وليت الحب ما خُلقا | sent to owner (he publishes) |
 | 2026-12-21 | tamallak9 | owner clip29 | (not shown) | قالوا عنّي مدّعي… وعندي شهود | sent to owner (he publishes) |
 | 2026-12-22 | mawt9 | owner clip31 | (not shown) | بدك النجاة… وما مشيت بطريقها؟ | sent to owner (he publishes) |
+| 2026-12-23 | hawan9 | owner clip27 | (not shown) | كان أملي وصلكم… ورُزقت الهجران | sent to owner (he publishes) |
 - 4 Dec 2026: all Dec 5–13 posts now use the v9 files (<slug>9.mp4).
