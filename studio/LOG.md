@@ -28,4 +28,5 @@
 | 2026-12-22 | mawt9 | owner clip31 | (not shown) | بدك النجاة… وما مشيت بطريقها؟ | sent to owner (he publishes) |
 | 2026-12-23 | hawan9 | owner clip27 | (not shown) | كان أملي وصلكم… ورُزقت الهجران | sent to owner (he publishes) |
 | 2026-12-24 | nunadi9 | owner clip51 | (not shown) | إذا ضاقت عليك… مين بتنادي؟ | sent to owner (he publishes) |
+| 2026-12-25 | liqya9 | owner clip55 | (not shown) | عيون ترعى النجوم… يمكن يزورها طيفهم | sent to owner (he publishes) |
 - 4 Dec 2026: all Dec 5–13 posts now use the v9 files (<slug>9.mp4).
