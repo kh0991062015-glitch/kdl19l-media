@@ -32,4 +32,5 @@
 | 2026-12-26 | fariqtu9 | owner clip23 | (not shown) | نسيت فيك عزّتي وإبائي… | sent to owner (he publishes) |
 | 2026-12-27 | mayyit9 | owner clip35 | (not shown) | لو بيعرف الميت شو صار بعده… | sent to owner (he publishes) |
 | 2026-12-28 | mutlifi9 | owner clip32 | ابن الفارض | روحي فداك… عرفت أو ما عرفت | sent to owner (he publishes) |
+| 2026-12-29 | ghareeb9 | owner clip46 | (not shown) | كل غريب بيشتاق لبيته… وأنا بيتي وين؟ | sent to owner (he publishes) |
 - 4 Dec 2026: all Dec 5–13 posts now use the v9 files (<slug>9.mp4).
