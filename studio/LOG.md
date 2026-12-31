@@ -35,3 +35,4 @@
 | 2026-12-29 | ghareeb9 | owner clip46 | (not shown) | كل غريب بيشتاق لبيته… وأنا بيتي وين؟ | sent to owner (he publishes) |
 | 2026-12-30 | nazf9 | owner clip48 | (not shown) | خلصت دموعك؟ مين بيعيرك عينه؟ | sent to owner (he publishes) |
 - 4 Dec 2026: all Dec 5–13 posts now use the v9 files (<slug>9.mp4).
+| 2026-12-31 | yathiq9 | owner clip26 | أبو فراس الحمداني | بمين بتثق اليوم؟ | sent to owner (he publishes) |
